@@ -28,6 +28,28 @@
   - variable is use to store data value.
   - variables are created when assign a value to it
 
+  ### Variable name
+   - must start with a letter or the underscore character
+   - cannot start with a number
+   - can only contain alpha-numeric characters and underscores (A-z, 0-9, and _ )
+   - Variable names are case-sensitive
+
+   ```
+    myvar = "John"
+    my_var = "John"
+    _my_var = "John"
+    myVar = "John"
+    MYVAR = "John"
+    myvar2 = "John"
+   ```
+
+   - There are some illegal variable names
+   ```
+    2myvar = "John"
+    my-var = "John"
+    my var = "John"
+   ```
+
   ### How to create a variable
   - In python, there are no command to declare a variable.
   ```
@@ -57,7 +79,17 @@
      # a and A are two different variables
    ```
   
-   ### Variable name
+   ### How to create multiple variable
+
+   - Python can assign values to multiple variables in one line
+     ```
+      x, y, z = "A", "B", "C"
+     ```
+
+   - Python also can assign the same value to multiple variables in one line
+     ```
+      x = y = z = "A"
+     ```
 
   ## Comments
    - one line comments start with a octothorpe
