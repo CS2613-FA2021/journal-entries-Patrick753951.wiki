@@ -291,3 +291,7 @@
       print(type(b))
       print(type(c))
      ```
+
+   ### Python Casting
+    - Python is an object-orientated language, and as such it uses classes to define data types, including its primitive types.
+    - Casting in python is therefore done using constructor functions:
