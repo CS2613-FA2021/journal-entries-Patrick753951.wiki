@@ -139,7 +139,7 @@
     x = 1.5
 
     # complex
-    x = 1a
+    x = 1j
 
     # list
     x = ["apple", "banana", "orange"]
@@ -183,7 +183,7 @@
     x = float(1.5)
 
     # complex
-    x = complex(1a)
+    x = complex(1j)
 
     # list
     x = list(["apple", "banana", "orange"])
@@ -222,3 +222,72 @@
      print(type(x))
     ```
 
+ ## Number
+  - There are three numeric types in Python:
+   1. int
+   2. float
+   3. complex
+
+  - Numeric types variables are created when assign a value 
+   ```
+    a = 1    # int
+    b = 2.8  # float
+    c = 1j   # complex
+   ```
+
+  ### Int
+   - Int(integer) is a whole number, positive or negative, without decimals
+   - unlimited length.
+
+  ### Float
+   - Float(floating point number) is a number, positive or negative, containing one or more decimals.
+   - Float can also be scientific numbers with an "e" to indicate the power of 10.
+     ```
+     x = 35e3
+     y = 12e4
+     z = -87.7e100
+     ```
+
+  ### Complex
+   - Complex numbers are written with a "j" as the imaginary part:
+     ```
+     x = 3+5j
+     y = 5j
+     z = -5j
+     ```
+
+  ### Random Number
+   - Python does not have a random() function to make a random number
+   - Python has a built-in module called random that can be used to make random numbers
+   - When use we need to import random module first
+     ```
+     import random
+
+     print(random.randrange(1, 10))
+     ```
+
+  ### Number type Conversion
+   - You can convert from one type to another with the int(), float(), and complex() methods
+   - Cannot convert complex numbers into another number type
+     ```
+      x = 1    # int
+      y = 2.3  # float
+      z = 4j   # complex
+  
+      #convert from int to float:
+      a = float(x)
+
+      #convert from float to int:
+      b = int(y)
+
+      #convert from int to complex:
+      c = complex(x)
+
+      print(a)
+      print(b)
+      print(c)
+
+      print(type(a))
+      print(type(b))
+      print(type(c))
+     ```
