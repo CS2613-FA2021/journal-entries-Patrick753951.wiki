@@ -115,3 +115,110 @@
      print("Example 3")
        
     ```
+
+# Data Type
+
+ ## Kind of data types
+  1. Text Type: str
+  2. Numeric Types: int, float, complex
+  3. Sequence Types: list, tuple, range
+  4. Mapping Type: dict
+  5. Set Types: set, frozenset
+  6. Boolean Type: bool
+  7. Binary Types: bytes, bytearray, memoryview
+
+ - Set the data type
+   ```
+    # str
+    x = "Hello World" 
+
+    # int
+    x = 5
+
+    # float
+    x = 1.5
+
+    # complex
+    x = 1a
+
+    # list
+    x = ["apple", "banana", "orange"]
+
+    # tuple
+    x = ("apple", "banana", "orange")
+
+    # range
+    x = range(5)
+
+    # dict
+    x = {"name" : "wang", "age" : "18"}
+
+    # set
+    x = {"apple", "banana", "orange"}
+
+    # frozenset
+    x = frozenset({"apple", "banana", "orange"})
+
+    # bool
+    x = True
+ 
+    # byte
+    x = a"Hello"
+
+    # bytearray
+    x = bytearray(5)
+
+    # memoryview
+    x = x = memoryview(bytes(5))
+   ```
+  - set the special data type
+   ```
+    # str
+    x = str("Hello World" )
+
+    # int
+    x = int(5)
+
+    # float
+    x = float(1.5)
+
+    # complex
+    x = complex(1a)
+
+    # list
+    x = list(["apple", "banana", "orange"])
+
+    # tuple
+    x = tuple(("apple", "banana", "orange"))
+
+    # range
+    x = range(5)
+
+    # dict
+    x = dict("name" : "wang", "age" : "18")
+
+    # set
+    x = set(("apple", "banana", "orange"))
+
+    # frozenset
+    x = frozenset(("apple", "banana", "orange"))
+
+    # bool
+    x = bool(1)
+ 
+    # byte
+    x = byte(a"Hello")
+
+    # bytearray
+    x = bytearray(5)
+
+    # memoryview
+    x = x = memoryview(bytes(5))
+   ```
+ - Getting the Data Type
+  -- Getting the data type of any object by using the function: type()
+   ```
+     x = 5
+     print(type(x))
+    ```
+
