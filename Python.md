@@ -116,6 +116,75 @@
        
     ```
 
+# Operators
+ - Python divides the operators in the following groups:
+    1. Arithmetic operators
+    2. Assignment operators
+    3. Comparison operators
+    4. Logical operators
+    5. Identity operators
+    6. Membership operators
+    7. Bitwise operators
+
+ ## Arithmetic Operators
+   - Arithmetic operators are used with numeric values to perform common mathematical operations:
+   - +: And
+   - -: Subtraction
+   - *: Multiplication
+   - /: Division
+   - %: Modulus
+   - **: Exponentiation
+   - //: Floor division
+
+ ## Assignment Operators
+   - Assignment operators are used to assign values to variables:
+   - =
+   - +=
+   - -=
+   - *=
+   - /=
+   - %=
+   - //=
+   - **=
+   - &=
+   - |=
+   - ^=
+   - >>=
+   - <<=
+
+ ## Comparison Operators
+   - Comparison operators are used to compare two values:
+   - ==: Equal
+   - !=: Not equal
+   - >: Greater than
+   - <: Less than
+   - >=: Greater than or equal to
+   - <=: Less than or equal to
+ 
+ ## Logical Operators
+   - and: Returns True if both statements are true
+   - or: Returns True if one of the statements is true
+   - not: Reverse the result, returns False if the result is true
+ 
+ ## Identity Operators
+   - Identity operators are used to compare the objects, not if they are equal, but if they are actually the same object, with the same memory location:
+   - is: Returns True if both variables are the same object
+   - is not: Returns True if both variables are not the same object
+
+ ## Membership Operators
+   - Membership operators are used to test if a sequence is presented in an object:
+   - in: Returns True if a sequence with the specified value is present in the object
+   - not in: Returns True if a sequence with the specified value is not present in the object
+
+ ## Bitwise Operators
+   - Bitwise operators are used to compare (binary) numbers:
+   - &: AND
+   - |: OR
+   - ^: XOR
+   - ~: NOT
+   - <<: Zero fill left shift
+   - >>: Signed right shift
+
 # Data Type
 
  ## Kind of data types
@@ -330,3 +399,211 @@
          print(y) # y will be '2'
          print(z) # z will be '3.0'
         ```
+  ## String
+   - Strings in python are surrounded by either single quotation marks, or double quotation marks.
+   - 'hello' is the same as "hello".
+   - You can display a string literal with the print() function:
+     ```
+      print("Hello")
+      print('Hello')
+     ```
+
+   ### How to assign string to a variable
+   - Assigning a string to a variable is done with the variable name followed by an equal sign and the string
+
+   ### Multiline strings
+   - we can assign a multiline string to a variable by using three quotes or three single quotes
+     ```
+      x = """My name is Patrick
+      I come from China
+      Thanks."""
+      print(x)
+
+      y = '''My name is Patrick
+      I come from China
+      Thanks.'''
+      print(y)
+     ```
+
+   ### Strings is array
+   - Like many other popular programming languages, strings in Python are arrays of bytes representing unicode characters.
+   - However, Python does not have a character data type, a single character is simply a string with a length of 1.
+   - Square brackets can be used to access elements of the string.
+
+     #### Looping Through a String
+      ```
+        for x in "banana":
+         print(x)
+      ```
+   
+   ### String Length
+   - To get the length of a string, use the len() function.
+     ```
+      x = 'Hello'
+      print(len(x))
+     ```
+
+   ### Check String
+   - To check if a certain phrase or character is present in a string, we can use the keyword in.
+     ```
+      txt = "The best things in life are free!"
+      if "free" in txt:
+       print("Yes, 'free' is present.")
+     ```
+   
+   - To check if a certain phrase or character is NOT present in a string, we can use the keyword not in.
+     ```
+      txt = "The best things in life are free!"
+      if "expensive" not in txt:
+       print("No, 'expensive' is NOT present.")
+     ```
+
+   ### Slicing Strings
+   - We can return a range of characters by using the slice syntax.
+   - Specify the start index and the end index, separated by a colon, to return a part of the string.
+     ```
+      x = "Hello, World!"
+      # Get the characters from position 2 to position 5 (not included)
+      # The output is：llo
+      print(x[2:5]) 
+     ```
+    
+   #### Slice From the Start
+   - By leaving out the start index, the range will start at the first character
+     ```
+      x = "Hello, World!"
+      # Get the characters from the start to position 5 (not included):
+      # The output is：Hello
+      print(x[:5]) 
+     ```
+
+   #### Slice To the End
+   - By leaving out the end index, the range will go to the end
+     ```
+     x = "Hello, World!"
+     # Get the characters from position 2, and all the way to the end:
+     # The output is: llo, World!
+     print(x[2:])
+     ```
+
+   #### Negative Indexing
+   - Use negative indexes to start the slice from the end of the string
+     ```
+      b = "Hello, World!" 
+      # The output is: orl
+      print(b[-5:-2])
+     ```
+
+   ### Modify Strings
+   - Python has a set of built-in methods that you can use on strings.
+
+   #### Upper Case
+   - The upper() method returns the string in upper case
+     ```
+      a = "Hello, World!"
+      # returns "HELLO, WORLD!"
+      print(a.upper())
+     ```
+
+   #### Lower Case
+   - The lower() method returns the string in lower case
+     ```
+      a = "Hello, World!"
+      # returns "hello, world!"
+      print(a.lower())
+     ```
+  
+   #### Remove Whitespace
+   - The strip() method removes any whitespace from the beginning or the end
+     ```
+      a = " Hello, World! "
+      # returns "Hello, World!"
+      print(a.strip()) 
+     ```
+ 
+   #### Replace String
+   - The replace() method replaces a string with another string
+     ```
+      a = "Hello, World!"
+      # returns "Jello, World!"
+      print(a.replace("H", "J"))
+     ```
+
+   #### Split String
+   - The split() method returns a list where the text between the specified separator becomes the list items.
+   - The split() method splits the string into substrings if it finds instances of the separator
+     ```
+      a = "Hello, World!"
+      # returns ['Hello', ' World!']
+      print(a.split(","))
+     ```
+
+   ### String Concatenation
+   - To concatenate, or combine, two strings you can use the + operator.
+     ```
+      a = "Hello"
+      b = "World"
+      c = a + b
+      print(c)
+     ```
+
+   - To add a space between them, add a " "
+     ```
+      a = "Hello"
+      b = "World"
+      c = a + " " + b
+      print(c)
+     ```
+
+   ### String Format
+   - in the Python Variables chapter, we cannot combine strings and numbers by "+"
+   - But we can combine strings and numbers by using the format() method!
+   - The format() method takes the passed arguments, formats them, and places them in the string where the placeholders {} are
+     ```
+      age = 36
+      txt = "My name is Patrick, and I am {}"
+      # The output is: My name is Patrick, and I am 36
+      print(txt.format(age))
+     ```
+
+   - The format() method takes unlimited number of arguments, and are placed into the respective placeholders:
+     ```
+      quantity = 3
+      itemno = 567
+      price = 49.95
+      myorder = "I want {} pieces of item {} for {} dollars."
+      # The output is: I want 3 pieces of item 567 for 49.95 dollars.
+      print(myorder.format(quantity, itemno, price))
+     ```
+   - We can use index numbers {0} to be sure the arguments are placed in the correct placeholders:
+     ```
+      quantity = 3
+      itemno = 567
+      price = 49.95
+      myorder = "I want to pay {2} dollars for {0} pieces of item {1}."
+      # The output isL I want to pay 49.95 dollars for 3 pieces of item 567
+      print(myorder.format(quantity, itemno, price))
+     ```
+
+   ### Escape Characters
+   - To insert characters that are illegal in a string, use an escape character.
+   - An escape character is a backslash \ followed by the character you want to insert.
+   - Some of escape Characters
+     1. \': Single Quote
+     2. \\: Backslash
+     3. \n: New Line
+     4. \r: Carriage Return
+     5. \t: Tab
+     6. \b: Backspace
+     7. \ooo: Octal value
+       ```
+        txt = "\110\145\154\154\157"
+        # The output is: Hello
+        print(txt)
+       ```
+     8. \xhh: Hex value
+       ```
+        txt = "\x48\x65\x6c\x6c\x6f"
+        # The output is: Hello
+        print(txt) 
+       ```
