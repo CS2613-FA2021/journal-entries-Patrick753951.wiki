@@ -1,6 +1,6 @@
 # JavaScript
 
-# HTML
+# HTML <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" width = "100" height = "100" alt="HTML5" align=center /> 
 
 ## Introduction
 - What is HTML?
@@ -183,7 +183,7 @@
 
 ## reference
 - [W3school](https://www.w3schools.com/html/default.asp)
-- [I also find a video tutorial about HTML5 and CSS3 at Youtube](https://www.youtube.com/watch?v=mU6anWqZJcc)
+- [video tutorial about HTML5 and CSS3 at Youtube](https://www.youtube.com/watch?v=mU6anWqZJcc)
 
 # Values, Types, and Operators
 
