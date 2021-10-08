@@ -173,7 +173,7 @@
 
 ## reference
 - [W3school](https://www.w3schools.com/html/default.asp)
-- [I also find some video tutorial about HTML5 and CSS3 at a Chinese website](https://www.bilibili.com/video/BV14J4114768?from=search&seid=12036827630512214683&spm_id_from=333.337.0.0)
+- [I also find a video tutorial about HTML5 and CSS3 at youtube](https://www.youtube.com/watch?v=mU6anWqZJcc)
 
 # Values, Types, and Operators
 
