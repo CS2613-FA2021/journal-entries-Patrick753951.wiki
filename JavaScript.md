@@ -185,30 +185,39 @@
 - [W3school](https://www.w3schools.com/html/default.asp)
 - [video tutorial about HTML5 and CSS3 at Youtube](https://www.youtube.com/watch?v=mU6anWqZJcc)
 
-# Values, Types, and Operators
+# Syntax and semantics
 
-## reference
+## Values, Types, and Operators
 
-# Functions
+### reference
 
-## reference
+## Functions
 
-# Objects, Arrays, and Classes
+### reference
 
-## reference
+## Objects, Arrays, and Classes
 
-# Anonymous Functions
+### reference
 
-## reference
+## Anonymous Functions
 
-# Modules
+### reference
 
-## reference
+## Unit Testing with Jest
 
-# Asynchronous Programming
+### reference
 
-## reference
+# Data Structures and Libraries
 
-# Unit Testing with Jest
+## Modules
 
-## reference
+### reference
+
+## Asynchronous Programming
+
+### reference
+
+# Supported Paradigms
+
+# Under the Hood
+
