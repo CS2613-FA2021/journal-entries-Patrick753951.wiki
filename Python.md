@@ -9,7 +9,7 @@
 # Syntax
  ## How to execute
   - Python can executed in command line
-    ```
+    ```python
      >>> print("Hello, World!")
     ```
   - Python also can using the .py file extension, and running it in the Command Line
