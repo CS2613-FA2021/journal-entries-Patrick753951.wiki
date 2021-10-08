@@ -170,10 +170,20 @@
 3. Double quotes around attribute values are the most common in HTML, but single quotes can also be used
 4. In some situations, when the attribute value itself contains double quotes, it is necessary to use single quotes
 
+## Advantage
+- Every browser supports HTML Language
+- Easy to learn and use
+- HTML is easy enough to write
+- HTML also allows the utilization of templates, which makes designing a webpage easy
+
+## Disadvantage
+- HTML only can create static and plain pages so if we’d like dynamic pages then HTML isn’t useful
+- I need to write down tons of code for creating an easy webpage
+- Alone HTML does not have many capabilities. Html alone can create basic web pages nothing much
 
 ## reference
 - [W3school](https://www.w3schools.com/html/default.asp)
-- [I also find a video tutorial about HTML5 and CSS3 at youtube](https://www.youtube.com/watch?v=mU6anWqZJcc)
+- [I also find a video tutorial about HTML5 and CSS3 at Youtube](https://www.youtube.com/watch?v=mU6anWqZJcc)
 
 # Values, Types, and Operators
 
