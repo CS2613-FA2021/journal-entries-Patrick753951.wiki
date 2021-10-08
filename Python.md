@@ -34,7 +34,7 @@
    - can only contain alpha-numeric characters and underscores (A-z, 0-9, and _ )
    - Variable names are case-sensitive
 
-   ```
+   ```python
     myvar = "John"
     my_var = "John"
     _my_var = "John"
