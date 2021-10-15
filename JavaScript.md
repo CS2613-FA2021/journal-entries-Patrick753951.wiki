@@ -187,13 +187,513 @@
 
 # Syntax and semantics
 
+## What JavaScript can do?
+1. JavaScript Can Change HTML Content
+  - The method is `getElementById()`
+2. JavaScript Can Change HTML Attribute Values
+3. JavaScript Can Change HTML Styles (CSS)
+4. JavaScript Can Hide HTML Elements
+5. JavaScript Can Show HTML Elements
+
+## How to Write JavaScript
+- In HTML, JavaScript code is inserted between `<script>` and `</script>` tags.
+- Scripts can be placed in the `<body>`, or in the `<head>` section of an HTML page, or in both.
+```JavaScript
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+function myFunction() {
+  document.getElementById("demo").innerHTML = "Paragraph changed.";
+}
+</script>
+</head>
+<body>
+<h2>Demo JavaScript in Head</h2>
+
+<p id="demo">A Paragraph</p>
+<button type="button" onclick="myFunction()">Try it</button>
+
+</body>
+</html>
+```
+
+- Scripts can also be placed in the in the `<head>` section of an HTML page, or in both of `<body>` and `<head>`.
+```JavaScript
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Demo JavaScript in Body</h2>
+
+<p id="demo">A Paragraph</p>
+
+<button type="button" onclick="myFunction()">Try it</button>
+
+<script>
+function myFunction() {
+  document.getElementById("demo").innerHTML = "Paragraph changed.";
+}
+</script>
+
+</body>
+</html>
+```
+- Scripts can also be placed in external files
+  1. JavaScript files have the file extension `.js`
+  2. To use an external script, put the name of the script file in the `src` (source) attribute of a `<script>` tag
+  ```JavaScript
+  <script src="myScript.js"></script>
+  ```
+  3. The ***advantage*** of external JavaScript
+    - It separates HTML and code
+    - It makes HTML and JavaScript easier to read and maintain
+    - Cached JavaScript files can speed up page loads
+
+## Comments
+- Code after double slashes `//` or between `/*` and `*/` is treated as a comment.
+```JavaScript
+let x = 5;   // code will be executed
+// x = 6;   code will NOT be executed
+```
+
+  
 ## Values, Types, and Operators
+- The JavaScript syntax defines two types of values
+1. Fixed values which are called Literals
+  - The two most important syntax rules for fixed values are
+  1. ***Numbers*** are written with or without decimals
+  ```JavaScript
+  10.50
+  1001
+  ```
+  2. ***Strings*** are text, written within double or single quotes
+  ```JavaScript
+  "WQC"
+  'WQC'
+  ```
+2. Variable values which are called Variables
+
+### Variables
+- There are 3 ways to declare a JavaScript variable
+1. Using `var`
+2. Using `let`
+3. Using `const`
+
+- All JavaScript variables ***must*** be identified with unique names, These unique names are called identifiers
+- Identifiers can be short names (like x and y) or more descriptive names (age, sum, totalVolume)
+- The general rules for constructing names for variables (unique identifiers) are:
+1. Names can contain letters, digits, underscores, and dollar signs
+2. Names must begin with a letter
+3. Names can also begin with $ and _ (but we will not use it in this tutorial)
+4. Names are case sensitive (y and Y are different variables)
+5. Reserved words (like JavaScript keywords) cannot be used as names
+
+#### Var
+- We declare a JavaScript variable with the `var` keyword
+```JavaScript
+var carName;
+```
+
+- To assign a value to the variable, use the equal sign
+```JavaScript
+carName = "Volvo";
+```
+
+- You can also assign a value to the variable when you declare it
+```JavaScript
+var carName = "Volvo";
+```
+
+- You can declare many variables in one statement.
+- Start the statement with `var` and separate the variables by ***comma***
+```JavaScript
+var person = "John Doe", carName = "Volvo", price = 200;
+```
+- A declaration can span multiple lines
+```JavaScript
+var person = "John Doe",
+carName = "Volvo",
+price = 200;
+```
+
+- A variable declared ***without a value*** will have the value `undefined`.
+
+- If you re-declare a JavaScript variable, it will not lose its value, for the example
+```JavaScript
+var carName = "Volvo";
+var carName;
+// The variable carName will still have the value `"Volvo"` after the execution of these statements
+```
+
+#### let
+1. Variables defined with let ***cannot*** be Redeclared
+```JavaScript
+let x = "John Doe";
+let x = 0;
+// SyntaxError: 'x' has already been declared
+```
+  - Redeclaring a variable using the `var` keyword can impose problems.
+  ```JavaScript
+  var x = 10;
+  // Here x is 10
+
+  {
+  var x = 2;
+  // Here x is 2
+  }
+
+  // Here x is 2
+  ```
+
+  - Redeclaring a variable using the let keyword can solve this problem
+  ```JavaScript
+  let x = 10;
+  // Here x is 10
+
+  {
+  let x = 2;
+  // Here x is 2
+  }
+
+  // Here x is 10
+  ```
+
+  - With let, redeclaring a variable in the same block is NOT allowed
+  ```JavaScript
+  var x = 2;    // Allowed
+  let x = 3;    // Not allowed
+
+  {
+  let x = 2;    // Allowed
+  let x = 3     // Not allowed
+  }
+
+  {
+  let x = 2;    // Allowed
+  var x = 3     // Not allowed
+  }
+  ```
+
+  - Redeclaring a variable with let, in another block, IS allowed
+  ```JavaScript
+  let x = 2;    // Allowed
+
+  {
+  let x = 3;    // Allowed
+  }
+
+  {
+  let x = 4;    // Allowed
+  }
+  ```
+
+2. Variables defined with let ***must*** be Declared before use
+3. Variables defined with let have Block Scope.
+  - Variables declared inside a { } block cannot be accessed from outside the block
+  ```JavaScript
+  {
+    let x = 2;
+  }
+  // x can NOT be used here
+  ```
+
+  - Variables declared with the var keyword can NOT have block scope. Variables declared inside a { } block can be accessed from outside the block.
+  ```JavaScript
+  {
+    var x = 2;
+  }
+  // x CAN be used here
+  ```
+
+#### const
+1. JavaScript const variables must be assigned a value when they are declared
+
+2. Variables defined with const cannot be Redeclared.
+- Redeclaring an existing var or let variable to const, in the same scope, is not allowed
+```JavaScript
+var x = 2;     // Allowed
+const x = 2;   // Not allowed
+
+{
+let x = 2;     // Allowed
+const x = 2;   // Not allowed
+}
+
+{
+const x = 2;   // Allowed
+const x = 2;   // Not allowed
+}
+```
+
+- Reassigning an existing const variable, in the same scope, is not allowed
+```JavaScript
+const x = 2;     // Allowed
+x = 2;           // Not allowed
+var x = 2;       // Not allowed
+let x = 2;       // Not allowed
+const x = 2;     // Not allowed
+
+{
+  const x = 2;   // Allowed
+  x = 2;         // Not allowed
+  var x = 2;     // Not allowed
+  let x = 2;     // Not allowed
+  const x = 2;   // Not allowed
+}
+```
+
+- Redeclaring a variable with const, in another scope, or in another block, is allowed
+```JavaScript
+const x = 2;       // Allowed
+
+{
+  const x = 3;   // Allowed
+}
+
+{
+  const x = 4;   // Allowed
+}
+```
+
+3. Variables defined with const cannot be Reassigned.
+```JavaScript
+const PI = 3.141592653589793;
+PI = 3.14;      // This will give an error
+PI = PI + 10;   // This will also give an error
+```
+
+4. Variables defined with const have Block Scope.
+- Declaring a variable with `const` is similar to `let` when it comes to Block Scope
+```JavaScript
+const x = 10;
+// Here x is 10
+
+{
+const x = 2;
+// Here x is 2
+}
+
+// Here x is 10
+```
+
+
+### Operators
+- Arithmetic Operators
+1. `+`: Addition
+2. `-`: Subtraction
+3. `*`: Multiplication
+4. `**`: Exponentiation
+5. `/`: Division
+6. `%`: Modulus (Division Remainder)
+7. `++`: Increment
+8. `--`: Decrement
+
+- Assignment Operators
+1. `=`
+2. `+=`
+3. `-=`
+4. `*=`
+5. `/=`
+6. `%=`
+7. `**=`
+
+- Comparison Operators
+1. `==`: equal to
+2. `===`: equal value and equal type
+3. `!=`: not equal
+4. `!==`: not equal value or not equal type
+5. `>`: greater than
+6. `<`: less than
+7. `>=`: greater than or equal to
+8. `<=`: less than or equal to
+9. `?`: ternary operator
+
+- Logical Operators
+1. `&&`: logical and
+2. `||`: logical or
+3. `!`: logical not
+
+- Type Operators
+1. `typeof`: Returns the type of a variable
+2. `instanceof`: Returns true if an object is an instance of an object type
+
+- Bitwise Operators
+1. `&`: AND
+2. `|`: OR
+3. `~`: NOT
+4. `^`: XOR
+5. `<<`: Zero fill left shift
+6. `>>`: Signed right shift
+7. `>>>`: Zero fill right shift
+
+### Data Type
+- JavaScript variables can hold different data types: numbers, strings, objects and more
+```JavaScript
+let length = 16;                               // Number
+let lastName = "Johnson";                      // String
+let x = {firstName:"John", lastName:"Doe"};    // Object
+```
+
+- JavaScript Types are ***Dynamic***
+  - This means that the same variable can be used to hold different data types
+  ```JavaScript
+  let x;           // Now x is undefined
+  x = 5;           // Now x is a Number
+  x = "John";      // Now x is a String
+  ```
+
+1. String
+- A string (or a text string) is a series of characters like "John Doe"
+- Strings are written with quotes. We can use single or double quotes
+```JavaScript
+let carName1 = "Volvo XC60";   // Using double quotes
+let carName2 = 'Volvo XC60';   // Using single quotes
+```
+- We can use quotes inside a string, as long as they don't match the quotes surrounding the string
+```JavaScript
+let answer1 = "It's alright";             // Single quote inside double quotes
+let answer2 = "He is called 'Johnny'";    // Single quotes inside double quotes
+let answer3 = 'He is called "Johnny"';    // Double quotes inside single quotes
+```
+
+2. Number
+- JavaScript has only one type of numbers
+- Numbers can be written with, or without decimals
+```JavaScript
+let x1 = 34.00;     // Written with decimals
+let x2 = 34;        // Written without decimals
+```
+- Extra large or extra small numbers can be written with scientific (exponential) notation
+```JavaScript
+let y = 123e5;      // 12300000
+let z = 123e-5;     // 0.00123
+```
+
+3. Booleans
+- Booleans can only have two values: `true` or `false`
+```JavaScript
+let x = 5;
+let y = 5;
+let z = 6;
+(x == y)       // Returns true
+(x == z)       // Returns false
+```
+- Booleans are often used in conditional testing
+
+4. Arrays
+- JavaScript arrays are written with square brackets
+- Array items are separated by commas
+- The following code declares (creates) an array called cars, containing three items (car names)
+```JavaScript
+const cars = ["Saab", "Volvo", "BMW"];
+```
+- Array indexes are zero-based, which means the ***first*** item is ***[0]***, second is [1], and so on.
+
+5. Objects
+- JavaScript objects are written with curly braces `{}`
+- Object properties are written as name:value pairs, separated by commas
+```JavaScript
+const person = {firstName:"John", lastName:"Doe", age:50, eyeColor:"blue"};
+```
+
+6. Undefined
+- In JavaScript, a variable without a value, has the value `undefined`. The type is also `undefined`.
+```JavaScript
+let car;    // Value is undefined, type is undefined
+```
+- Any variable can be emptied, by setting the value to undefined. The type will also be undefined
+```JavaScript
+car = undefined;    // Value is undefined, type is undefined
+```
+
+7. Empty Values
+- An empty value has nothing to do with `undefined`
+- An empty string has both a legal value and a type
+```JavaScript
+let car = "";    // The value is "", the typeof is "string"
+```
 
 ### reference
+(W3School)[https://www.w3schools.com/js/js_variables.asp]
+(node.js)[https://nodejs.org/en/about/]
 
 ## Functions
+- A JavaScript function is a block of code designed to perform a particular task
+- A JavaScript function is executed when "something" invokes it (calls it)
+```JavaScript
+function myFunction(p1, p2) {
+  return p1 * p2;   // The function returns the product of p1 and p2
+}
+```
+
+### Function Syntax
+- A JavaScript function is defined with the `function` keyword, followed by a name, followed by parentheses ()
+- Function names can contain letters, digits, underscores, and dollar signs (same rules as variables)
+- The parentheses may include parameter names separated by commas: (parameter1, parameter2, ...)
+- The code to be executed, by the function, is placed inside curly brackets: {}
+```JavaScript
+function name(parameter1, parameter2, parameter3) {
+  // code to be executed
+}
+```
+- Function parameters are listed inside the parentheses () in the function definition.
+- Function arguments are the values received by the function when it is invoked.
+- Inside the function, the arguments (the parameters) behave as local variables.
+
+### Function Invocation
+- The code inside the function will execute when "something" invokes (calls) the function
+1. When an event occurs (when a user clicks a button)
+2. When it is invoked (called) from JavaScript code
+3. Automatically (self invoked)
+
+### Function Return
+- When JavaScript reaches a `return` statement, the function will stop executing
+- If the function was invoked from a statement, JavaScript will "return" to execute the code after the invoking statement
+- Functions often compute a return value. The return value is "returned" back to the "caller"
+```JavaScript
+let x = myFunction(4, 3);   // Function is called, return value will end up in x
+
+function myFunction(a, b) {
+  return a * b;             // Function returns the product of a and b
+}
+```
+
+### The () Operator Invokes the Function
+- Accessing a function without () will return the function object instead of the function result
+```JavaScript
+function toCelsius(fahrenheit) {
+  return (5/9) * (fahrenheit-32);
+}
+document.getElementById("demo").innerHTML = toCelsius;
+```
+
+### Functions Used as Variable Values
+- Functions can be used the same way as you use variables, in all types of formulas, assignments, and calculations
+```JavaScript
+let text = "The temperature is " + toCelsius(77) + " Celsius";
+```
+
+### Local Variables
+- Variables declared within a JavaScript function, become ***LOCAL*** to the function
+- Local variables can only be accessed from within the function
+```JavaScript
+// code here can NOT use carName
+
+function myFunction() {
+  let carName = "Volvo";
+  // code here CAN use carName
+}
+
+// code here can NOT use carName
+```
+- Since local variables are only recognized inside their functions, variables with the same name can be used in different functions
+- Local variables are created when a function starts, and deleted when the function is completed
+
 
 ### reference
+(W3School)[https://www.w3schools.com/js/js_functions.asp]
+(node.js)[https://nodejs.org/en/about/]
 
 ## Objects, Arrays, and Classes
 
