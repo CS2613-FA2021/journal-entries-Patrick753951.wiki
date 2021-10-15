@@ -615,8 +615,9 @@ let car = "";    // The value is "", the typeof is "string"
 ```
 
 ### reference
-(W3School)[https://www.w3schools.com/js/js_variables.asp]
-(node.js)[https://nodejs.org/en/about/]
+[W3School](https://www.w3schools.com/js/js_variables.asp)
+
+[node.js](https://nodejs.org/en/about/)
 
 ## Functions
 - A JavaScript function is a block of code designed to perform a particular task
@@ -692,8 +693,9 @@ function myFunction() {
 
 
 ### reference
-(W3School)[https://www.w3schools.com/js/js_functions.asp]
-(node.js)[https://nodejs.org/en/about/]
+[W3School](https://www.w3schools.com/js/js_functions.asp)
+
+[node.js](https://nodejs.org/en/about/)
 
 ## Objects, Arrays, and Classes
 
