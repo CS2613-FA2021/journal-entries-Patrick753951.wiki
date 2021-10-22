@@ -723,3 +723,25 @@ function myFunction() {
 
 # Under the Hood
 
+### JavaScript Engine
+This is the main character that we are gonna explore more and is responsible for making the computer understand what we write as a JS code. A JavaScript Engine is the one which takes in our code and converts it into a machine-readable language. It does more of a translator work, it simply translates our JS code to a language which a computer can understand. Without a JS Engine, the code you write is simply gibberish to a computer. And this is not only specific to JS, but every other programming language will also have an engine to make that gibberish meaningful to a computer.
+
+## Inside the JavaScript Engine
+
+<img src="https://miro.medium.com/max/1400/1*t90aAbr94kX-jIon-JfOSg.jpeg" width = "600" height = "300" alt="JavaScript Engine" align=center /> 
+
+- The code that we input will pass through the following stages
+1. Parser
+2. AST
+3. Interpreter produces ByteCode
+4. Profiler
+5. The compiler produces Optimized Code
+
+### JavaScript an interpreted language
+JavaScript is an interpreted language, but not completely a yes. It was once during the early stages of JavaScript when Brendan Eich first created the JavaScript Engine ‘SpiderMonkey’. And the engine had an interpreter to tell the browser what to do. But now, we just don’t have interpreters alone, we have compilers. And our code is not only interpreted but also compiled for optimization. So technically, it all depends on the implementation.
+
+
+## reference
+https://blog.bitsrc.io/javascript-under-the-hood-632ccae06b27
+https://codeburst.io/javascript-under-the-hood-pt-1-the-global-environment-332c8494413c
+
