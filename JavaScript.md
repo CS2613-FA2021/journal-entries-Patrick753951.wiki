@@ -720,6 +720,32 @@ function myFunction() {
 ### reference
 
 # Supported Paradigms
+- JavaScript programs tend to make heavy use of passing functions around so they are called functional languages despite having variables and many imperative constructs.
+
+## functional programming
+- Functional programming follows a simple principle: programs are built mostly with a handful of very small, very reusable, very predictable pure functions. Pure function will always return the same output regardless of the number of times the function is called, can be safely applied with no side-effects.
+
+### Advantage
+1. There are no commands, only side-effect free expressions
+2. Code is much shorter, less error-prone, and much easier to prove correct
+3. There is more inherent parallelism, so good compilers can produce faster code
+4. The ability to change implementation without impacting the rest of the program
+5. The ability to move code around freely between files, modules, projects
+
+## prototype-based object-oriented programming
+- When it comes to inheritance, JavaScript supports it in a process of reusing existing objects via delegation that serve as prototypes, also known as prototypal inheritance.
+- Each object has a private property which holds a link to another object called its prototype. That prototype object has a prototype of its own, and so on until an object is reached with null as its prototype. By definition, null has no prototype, and acts as the final link in this `prototype chain`.
+- Objects are mutable in JavaScript, so we can augment the new instances, giving them new fields and methods. These can then act as prototypes for even newer objects. We don’t need classes to make lots of similar objects, objects inherit from objects.
+
+## event-driven programming
+- Event-driven programming is a programming paradigm in which the flow of the program is determined by events such as user actions (mouse clicks, key presses), sensor outputs, or messages from other programs or threads.
+- In an event-driven application, there is generally a main loop that listens for events, and then triggers a callback function when one of those events is detected.
+- Event-driven programs can be written in any programming language, although the task is easier in languages that provide high-level abstractions, such as await and closures.
+- JavaScript language itself doesn’t support I/O but relied on host environments. To coordinate events, user interaction, scripts, rendering, networking, and so forth, host environments must use event loop.
+
+## reference
+
+https://ageek.dev/js-paradigms
 
 # Under the Hood
 
