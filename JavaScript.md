@@ -2,8 +2,6 @@
 
 [HTML](https://github.com/CS2613-FA2021/journal-entries-Patrick753951/wiki/Detial-of-HTML)
 
-
-
 # Syntax and semantics
 
 ## What JavaScript can do?
@@ -624,6 +622,11 @@ do {
 while (i < 10);
 ```
 
+### References
+[W3School](https://www.w3schools.com/js/js_if_else.asp)
+
+[node.js](https://nodejs.org/en/about/)
+
 ## Functions
 - A JavaScript function is a block of code designed to perform a particular task
 - A JavaScript function is executed when "something" invokes it (calls it)
@@ -704,7 +707,424 @@ function myFunction() {
 
 ## Objects, Arrays, and Classes
 
+### Array
+- JavaScript arrays are used to store multiple values in a single variable
+- An array is a special variable, which can hold more than one value at a time
+
+#### Creating an Array
+```JavaScript
+const array_name = [item1, item2, ...];  
+```
+- Spaces and line breaks are not important. A declaration can span multiple lines
+```JavaScript
+const cars = [
+  item1,
+  item2,
+  item3
+];  
+```
+
+- You can also create an array, and then provide the elements
+```JavaScript
+const cars = [];
+cars[0]= "Saab";
+cars[1]= "Volvo";
+cars[2]= "BMW"; 
+```
+
+#### Accessing Array Elements
+- You access an array element by referring to the index number
+```JavaScript
+const cars = ["Saab", "Volvo", "BMW"];
+let x = cars[0];    // x = "Saab" 
+```
+
+#### Changing an Array Element
+```JavaScript
+const cars = ["Saab", "Volvo", "BMW"];
+cars[0] = "Opel";
+```
+
+#### Access the Full Array
+- With JavaScript, the full array can be accessed by referring to the array name\
+```JavaScript
+const cars = ["Saab", "Volvo", "BMW"];
+document.getElementById("demo").innerHTML = cars;
+```
+
+#### The length Property
+- The `length` property of an array returns the length of an array (the number of array elements)
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+fruits.length;   // Returns 4
+```
+
+#### Accessing the First Array Element
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+fruits[0];    // Returns "Banana"
+```
+
+#### Accessing the Last Array Element
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+fruits[fruits.length - 1];  // Returns "Mango"
+```
+
+#### Looping Array Elements
+- The safest way to loop through an array, is using a `for` loop
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+let fLen = fruits.length;
+
+text = "<ul>";
+for (let i = 0; i < fLen; i++) {
+  text += "<li>" + fruits[i] + "</li>";
+}
+text += "</ul>";
+```
+
+- You can also use the `Array.forEach()` function
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+
+let text = "<ul>";
+fruits.forEach(myFunction);
+text += "</ul>";
+
+function myFunction(value) {
+  text += "<li>" + value + "</li>";
+}
+```
+
+#### Adding Array Elements
+- The easiest way to add a new element to an array is using the `push()` method
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple"];
+fruits.push("Lemon");  // Adds a new element (Lemon) to fruits
+```
+
+- New element can also be added to an array using the `length` property
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple"];
+fruits[fruits.length] = "Lemon";  // Adds "Lemon" to fruits
+```
+
+#### Array Methods
+1. `toString()`: The JavaScript method `toString()` converts an array to a string of (comma separated) array values
+2. `join()`: The `join()` method also joins all array elements into a string
+3. `pop()`: The `pop()` method removes the last element from an array
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+fruits.pop();  // Removes "Mango" from fruits
+```
+  - The pop() method returns the value that was "popped out"
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+let x = fruits.pop();  // x = "Mango"
+```
+4. `push()`: The `push()` method adds a new element to an array (at the end)
+  - The push() method returns the new array ***length***
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+let x = fruits.push("Kiwi");   //  x = 5
+```
+5. `shift()`: The `shift()` method removes the first array element and "shifts" all other elements to a lower index
+  - The shift() method returns the value that was "shifted out"
+6. `unshift()`: The `unshift()` method adds a new element to an array (at the beginning), and "unshifts" older elements
+  - The `unshift()` method returns the new array ***length***
+7. `delete`: Elements can be deleted by using the JavaScript operator delete
+```JavaScript
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+delete fruits[0];           // Changes the first element in fruits to undefined
+```
+8. `splice()`: The `splice()` method can be used to add new items to an array
+9. `concat()`: The concat() method creates a new array by merging (concatenating) existing arrays
+10. `slice()`: The slice() method slices out a piece of an array into a new array
+
+
+### Object
+- In JavaScript, almost "everything" is an object
+- All JavaScript values, except primitives, are objects
+
+#### JavaScript Primitives
+- A primitive value is a value that has no properties or methods
+- A primitive data type is data that has a primitive value
+- JavaScript defines 5 types of primitive data types
+1. `string`
+2. `number`
+3. `boolean`
+4. `null`
+5. `undefined`
+- Primitive values are immutable (they are hardcoded and therefore cannot be changed)
+
+#### Objects are Variables
+- Objects are variables. Objects can contain many values
+- Object values are written as `name : value` pairs (name and value separated by a colon)
+- It is a common practice to declare objects with the `const` keyword
+- A JavaScript object is a collection of `named values`
+```JavaScript
+const person = {firstName:"John", lastName:"Doe", age:50, eyeColor:"blue"};
+```
+
+#### Creating a JavaScript Object
+- There are different ways to create new objects
+1. Create a single object, using an object literal
+- Using an object literal, you both define and create an object in one statement
+- An object literal is a list of name:value pairs (like age:50) inside curly braces {}
+```JavaScript
+const person = {firstName:"John", lastName:"Doe", age:50, eyeColor:"blue"};
+```
+
+- Spaces and line breaks are not important. An object definition can span multiple lines
+```JavaScript
+const person = {
+  firstName: "John",
+  lastName: "Doe",
+  age: 50,
+  eyeColor: "blue"
+};
+```
+
+- This example creates an empty JavaScript object, and then adds 4 properties
+```JavaScript
+const person = {};
+person.firstName = "John";
+person.lastName = "Doe";
+person.age = 50;
+person.eyeColor = "blue";
+```
+
+2. Create a single object, with the keyword `new`
+```JavaScript
+const person = new Object();
+person.firstName = "John";
+person.lastName = "Doe";
+person.age = 50;
+person.eyeColor = "blue";
+```
+
+3. Define an object constructor, and then create objects of the constructed type
+- Objects are mutable: They are addressed by reference, not by value
+```JavaScript
+const x = person;  // Will not create a copy of person.
+```
+- The object x is ***not*** a copy of person. It is person. Both x and person are the ***same object***
+- Any changes to x will also change person, because x and person are the same object
+```JavaScript
+const person = {
+  firstName:"John",
+  lastName:"Doe",
+  age:50, eyeColor:"blue"
+}
+
+const x = person;
+x.age = 10;      // Will change both x.age and person.age
+```
+
+4. Create an object using `Object.create()`
+
+#### JavaScript Properties
+- Properties are the values associated with a JavaScript object
+- A JavaScript object is a collection of unordered properties
+- Properties can usually be changed, added, and deleted, but some are read only
+
+- Accessing JavaScript Properties
+- The syntax for accessing the property of an object is
+```JavaScript
+objectName.property      // person.age
+```
+
+```JavaScript
+objectName["property"]   // person["age"]
+```
+
+```JavaScript
+objectName[expression]   // x = "age"; person[x]
+```
+
+#### JavaScript for...in Loop
+- The JavaScript `for...in` statement loops through the properties of an object
+```JavaScript
+for (let variable in object) {
+  // code to be executed
+}
+```
+
+#### Adding New Properties
+- You can add new properties to an existing object by simply giving it a value
+- Assume that the person object already exists, you can then give it new properties
+
+#### Deleting Properties
+- The `delete` keyword deletes a property from an object
+```JavaScript
+const person = {
+  firstName: "John",
+  lastName: "Doe",
+  age: 50,
+  eyeColor: "blue"
+};
+
+delete person.age;
+```
+
+#### Nested Objects
+- Values in an object can be another object
+```JavaScript
+myObj = {
+  name:"John",
+  age:30,
+  cars: {
+    car1:"Ford",
+    car2:"BMW",
+    car3:"Fiat"
+  }
+}
+```
+
+### Classes
+- Use the keyword `class` to create a class
+- Always add a method named `constructor()`
+```JavaScript
+class Car {
+  constructor(name, year) {
+    this.name = name;
+    this.year = year;
+  }
+}
+```
+
+#### Using a Class
+- When you have a class, you can use the class to create objects
+```JavaScript
+let myCar1 = new Car("Ford", 2014);
+let myCar2 = new Car("Audi", 2019);
+```
+
+#### The Constructor Method
+- Class methods are created with the same syntax as object methods
+- Use the keyword class to create a `class`
+- Always add a `constructor()` method
+- Then add any number of methods
+```JavaScript
+class ClassName {
+  constructor() { ... }
+  method_1() { ... }
+  method_2() { ... }
+  method_3() { ... }
+}
+```
+
+#### Class Inheritance
+- To create a class inheritance, use the `extends` keyword
+- A class created with a class inheritance inherits all the methods from another class
+```JavaScript
+class Car {
+  constructor(brand) {
+    this.carname = brand;
+  }
+  present() {
+    return 'I have a ' + this.carname;
+  }
+}
+
+class Model extends Car {
+  constructor(brand, mod) {
+    super(brand);
+    this.model = mod;
+  }
+  show() {
+    return this.present() + ', it is a ' + this.model;
+  }
+}
+
+let myCar = new Model("Ford", "Mustang");
+document.getElementById("demo").innerHTML = myCar.show();
+```
+- The `super()` method refers to the parent class
+- By calling the `super()` method in the constructor method, we call the parent's constructor method and gets access to the parent's properties and methods
+
+#### Getters and Setters
+- Classes also allows you to use getters and setters
+- To add getters and setters in the class, use the get and set keywords
+```JavaScript
+class Car {
+  constructor(brand) {
+    this.carname = brand;
+  }
+  get cnam() {
+    return this.carname;
+  }
+  set cnam(x) {
+    this.carname = x;
+  }
+}
+
+let myCar = new Car("Ford");
+
+document.getElementById("demo").innerHTML = myCar.cnam;
+```
+
+#### Hoisting
+- Unlike functions, and other JavaScript declarations, class declarations are not hoisted
+- That means that you must declare a class before you can use it
+```JavaScript
+//You cannot use the class yet.
+//myCar = new Car("Ford")
+//This would raise an error.
+
+class Car {
+  constructor(brand) {
+    this.carname = brand;
+  }
+}
+
+//Now you can use the class:
+let myCar = new Car("Ford")
+```
+
+#### Static Methods
+- Static class methods are defined on the class itself
+- You cannot call a static method on an object, only on an object class
+```JavaScript
+class Car {
+  constructor(name) {
+    this.name = name;
+  }
+  static hello() {
+    return "Hello!!";
+  }
+}
+
+let myCar = new Car("Ford");
+
+// You can calll 'hello()' on the Car Class:
+document.getElementById("demo").innerHTML = Car.hello();
+
+// But NOT on a Car Object:
+// document.getElementById("demo").innerHTML = myCar.hello();
+// this will raise an error.
+```
+
+- If you want to use the myCar object inside the static method, you can send it as a parameter
+
+```JavaScript
+class Car {
+  constructor(name) {
+    this.name = name;
+  }
+  static hello(x) {
+    return "Hello " + x.name;
+  }
+}
+let myCar = new Car("Ford");
+document.getElementById("demo").innerHTML = Car.hello(myCar);
+```
+
 ### reference
+[W3School](https://www.w3schools.com/js/js_functions.asp)
+
+[node.js](https://nodejs.org/en/about/)
 
 ## Anonymous Functions
 
@@ -722,7 +1142,98 @@ function myFunction() {
 
 ## Asynchronous Programming
 
+### Callbacks
+- Using a callback, you could call the calculator function (`myCalculator`) with a callback, and let the calculator function run the callback after the calculation is finished
+
+```JavaScript
+function myDisplayer(some) {
+  document.getElementById("demo").innerHTML = some;
+}
+
+function myCalculator(num1, num2, myCallback) {
+  let sum = num1 + num2;
+  myCallback(sum);
+}
+
+myCalculator(5, 5, myDisplayer);
+```
+- In the example above, `myDisplayer` is the name of a function
+- It is passed to `myCalculator()` as an argument
+
+### Asynchronous
+#### Waiting for a Timeout
+- When using the JavaScript function `setTimeout()`, you can specify a callback function to be executed on time-out
+```JavaScript
+setTimeout(myFunction, 3000);
+
+function myFunction() {
+  document.getElementById("demo").innerHTML = "I love You !!";
+}
+```
+- In the example above, `myFunction` is used as a callback
+- The function (the function name) is passed to `setTimeout()` as an argument
+- 3000 is the number of milliseconds before time-out, so `myFunction()` will be called after 3 seconds
+
+#### Waiting for Intervals
+- When using the JavaScript function `setInterval()`, you can specify a callback function to be executed for each interval
+```JavaScript
+setInterval(myFunction, 1000);
+
+function myFunction() {
+  let d = new Date();
+  document.getElementById("demo").innerHTML=
+  d.getHours() + ":" +
+  d.getMinutes() + ":" +
+  d.getSeconds();
+}
+```
+- In the example above, `myFunction` is used as a callback
+- The function (the function name) is passed to `setInterval()` as an argument
+- 1000 is the number of milliseconds between intervals, so `myFunction()` will be called every second
+
+### Async Syntax
+- The keyword `async` before a function makes the function return a promise
+```JavaScript
+async function myFunction() {
+  return "Hello";
+}
+```
+- Here is how to use the Promise
+```JavaScript
+myFunction().then(
+  function(value) { /* code if successful */ },
+  function(error) { /* code if some error */ }
+);
+```
+
+```JavaScript
+async function myFunction() {
+  return "Hello";
+}
+myFunction().then(
+  function(value) {myDisplayer(value);},
+  function(error) {myDisplayer(error);}
+);
+```
+
+### Await Syntax
+- The keyword `await` before a function makes the function wait for a promise
+- The `await` keyword can only be used inside an `async` function
+```JavaScript
+async function myDisplay() {
+  let myPromise = new Promise(function(resolve, reject) {
+    resolve("I love You !!");
+  });
+  document.getElementById("demo").innerHTML = await myPromise;
+}
+
+myDisplay();
+```
+
 ### reference
+[W3School](https://www.w3schools.com/js/js_callback.asp)
+
+[node.js](https://nodejs.org/en/about/)
 
 # Supported Paradigms
 - JavaScript programs tend to make heavy use of passing functions around so they are called functional languages despite having variables and many imperative constructs.
