@@ -619,6 +619,192 @@ let car = "";    // The value is "", the typeof is "string"
 
 [node.js](https://nodejs.org/en/about/)
 
+## Conditional Statements
+
+### If...Else Statements
+- Use the `if` statement to specify a block of JavaScript code to be executed if a condition is true
+```JavaScript
+if (condition) {
+  //  block of code to be executed if the condition is true
+}
+```
+
+- Use the `else` statement to specify a block of code to be executed if the condition is false
+```JavaScript
+if (condition) {
+  //  block of code to be executed if the condition is true
+} else {
+  //  block of code to be executed if the condition is false
+}
+```
+
+- Use the `else if` statement to specify a new condition if the first condition is false.
+```JavaScript
+if (condition1) {
+  //  block of code to be executed if condition1 is true
+} else if (condition2) {
+  //  block of code to be executed if the condition1 is false and condition2 is true
+} else {
+  //  block of code to be executed if the condition1 is false and condition2 is false
+}
+```
+
+### Switch Statements
+- The `switch` statement is used to perform different actions based on different conditions.
+- Use the `switch` statement to select one of many code blocks to be executed.
+```JavaScript
+switch(expression) {
+  case x:
+    // code block
+    break;
+  case y:
+    // code block
+    break;
+  default:
+    // code block
+}
+```
+- This is how it works
+1. The switch expression is evaluated once
+2. The value of the expression is compared with the values of each case
+3. If there is a match, the associated block of code is executed
+4. If there is no match, the default code block is executed
+
+#### The default Keyword
+- The `default` keyword specifies the code to run if there is no case match
+- The default case does not have to be the last case in a switch block
+```JavaScript
+switch (new Date().getDay()) {
+  default:
+    text = "Looking forward to the Weekend";
+    break;
+  case 6:
+    text = "Today is Saturday";
+    break;
+  case 0:
+    text = "Today is Sunday";
+}
+```
+
+#### The break Keyword
+- When JavaScript reaches a `break` keyword, it breaks out of the switch block
+- This will stop the execution inside the switch block
+- It is not necessary to break the last case in a switch block. The block breaks (ends) there anyway
+
+#### Important notes:
+1. If multiple cases matches a case value, the ***first*** case is selected
+2. If no matching cases are found, the program continues to the ***default*** label
+3. If no default label is found, the program continues to the statement(s) ***after the switch***
+4. Switch cases use ***strict*** comparison
+- The values must be of the same type to match
+
+### For Loops
+- The `for` loop has the following syntax
+```JavaScript
+for (statement 1; statement 2; statement 3) {
+  // code block to be executed
+}
+```
+
+1. ***Statement 1***
+- Statement 1 is executed (one time) before the execution of the code block
+- Normally you will use statement 1 to initialize the variable used in the loop (let i = 0)
+- This is not always the case, JavaScript doesn't care. Statement 1 is ***optional***
+- You can initiate many values in statement 1 
+```JavaScript
+for (let i = 0, len = cars.length, text = ""; i < len; i++) {
+  text += cars[i] + "<br>";
+}
+```
+- You can omit statement 1 (like when your values are set before the loop starts)
+```JavaScript
+let i = 2;
+let len = cars.length;
+let text = "";
+for (; i < len; i++) {
+  text += cars[i] + "<br>";
+}
+```
+
+2. ***Statement 2***
+- Statement 2 defines the condition for executing the code block
+- Often statement 2 is used to evaluate the condition of the initial variable
+- This is not always the case, JavaScript doesn't care. Statement 2 is also ***optional***
+- If statement 2 returns true, the loop will start over again, if it returns false, the loop will end
+- If you omit statement 2, you must provide a `break` inside the loop. Otherwise the loop will never end. This will crash your browser
+
+3. ***Statement 3***
+- Statement 3 is executed (every time) after the code block has been executed
+- Often statement 3 increments the value of the initial variable
+- This is not always the case, JavaScript doesn't care, and statement 3 is ***optional***
+- Statement 3 can do anything like negative `increment (i--)`, positive `increment (i = i + 15)`, or anything else
+- Statement 3 can also be omitted
+
+
+### For In Loop
+- The JavaScript `for in` statement loops through the properties of an `Object`
+```JavaScript
+const person = {fname:"John", lname:"Doe", age:25};
+
+let text = "";
+for (let x in person) {
+  text += person[x];
+}
+```
+
+- The JavaScript `for in` statement can also loop over the properties of an `Array`
+```JavaScript
+const numbers = [45, 4, 9, 16, 25];
+
+let txt = "";
+for (let x in numbers) {
+  txt += numbers[x];
+}
+```
+
+### For Of Loop
+- The JavaScript `for of` statement loops through the values of an iterable object
+- It lets you loop over iterable data structures such as `Arrays`, `Strings`, `Maps`, `NodeLists`, and more
+
+1. Looping over an Array
+```JavaScript
+const cars = ["BMW", "Volvo", "Mini"];
+
+let text = "";
+for (let x of cars) {
+  text += x;
+}
+```
+
+2. Looping over a String
+```JavaScript
+let language = "JavaScript";
+
+let text = "";
+for (let x of language) {
+text += x;
+}
+```
+
+### While Loops
+- The `while` loop loops through a block of code as long as a specified condition is true
+```JavaScript
+while (i < 10) {
+  text += "The number is " + i;
+  i++;
+}
+```
+
+### Do While Loops
+- The `do while loop` is a variant of the while loop. This loop will execute the code block once, before checking if the condition is true, then it will repeat the loop as long as the condition is true.
+```JavaScript
+do {
+  text += "The number is " + i;
+  i++;
+}
+while (i < 10);
+```
+
 ## Functions
 - A JavaScript function is a block of code designed to perform a particular task
 - A JavaScript function is executed when "something" invokes it (calls it)
@@ -732,16 +918,43 @@ function myFunction() {
 4. The ability to change implementation without impacting the rest of the program
 5. The ability to move code around freely between files, modules, projects
 
+### Disadvantage
+1. Low performance
+2. Writing programs is a daunting task
+3. Low readability of the code
+
+
 ## prototype-based object-oriented programming
 - When it comes to inheritance, JavaScript supports it in a process of reusing existing objects via delegation that serve as prototypes, also known as prototypal inheritance.
 - Each object has a private property which holds a link to another object called its prototype. That prototype object has a prototype of its own, and so on until an object is reached with null as its prototype. By definition, null has no prototype, and acts as the final link in this `prototype chain`.
 - Objects are mutable in JavaScript, so we can augment the new instances, giving them new fields and methods. These can then act as prototypes for even newer objects. We don’t need classes to make lots of similar objects, objects inherit from objects.
+
+### Advangtage
+1. Relation with Real world entities; 
+2. Code reusability; 
+3. Abstraction or data hiding
+
+### Disadvantage
+1. Data protection
+2. Not suitable for all types of problems
+3. Slow Speed
 
 ## event-driven programming
 - Event-driven programming is a programming paradigm in which the flow of the program is determined by events such as user actions (mouse clicks, key presses), sensor outputs, or messages from other programs or threads.
 - In an event-driven application, there is generally a main loop that listens for events, and then triggers a callback function when one of those events is detected.
 - Event-driven programs can be written in any programming language, although the task is easier in languages that provide high-level abstractions, such as await and closures.
 - JavaScript language itself doesn’t support I/O but relied on host environments. To coordinate events, user interaction, scripts, rendering, networking, and so forth, host environments must use event loop.
+
+### Advantage
+
+1. Flexibility
+2. Simplicity of Programing
+3. Allows for more interactive programs
+
+### Disadvantage
+1. Less logical and obvious
+2. Complex
+3. Difficult to find errors
 
 ## reference
 
