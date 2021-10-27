@@ -1128,17 +1128,256 @@ document.getElementById("demo").innerHTML = Car.hello(myCar);
 
 ## Anonymous Functions
 
-### reference
+### Introduction to anonymous functions
+- An anonymous function is a function ***without*** a name. An anonymous function is often not accessible after its initial creation
+```JavaScript
+let show = function () {
+    console.log('Anonymous function');
+};
 
-## Unit Testing with Jest
+show();
+```
+- function has no name between the function keyword and parentheses ()
+
+### Using anonymous functions
+- We often use anonymous functions as arguments of other functions
+```JavaScript
+setTimeout(function () {
+    console.log('Execute later after 1 second')
+}, 1000);
+```
+- We pass an anonymous function into the `setTimeout()` function. The `setTimeout()` function executes this anonymous function one second later
+
+### Immediately invoked function execution
+- If you want to create a function and execute it immediately after declaration
+```JavaScript
+(function() {
+    console.log('IIFE');
+})();
+```
+
+### Arrow functions
+- Arrow functions allow us to write shorter function syntax
+```JavaScript
+hello = () => {
+  return "Hello World!";
+}
+```
+
+- If the function has only one statement, and the statement returns a value, you can remove the brackets and the return keyword
+```JavaScript
+hello = () => "Hello World!";
+```
+
+- if you have only one parameter, you can skip the parentheses as well
+```JavaScript
+hello = val => "Hello " + val;
+```
 
 ### reference
+[Anonymous Functions](https://www.javascripttutorial.net/javascript-anonymous-functions/)
+
+[Other Materials](https://www.geeksforgeeks.org/javascript-anonymous-functions/)
+
+[W3School](https://www.w3schools.com/js/js_arrow_function.asp)
 
 # Data Structures and Libraries
 
 ## Modules
+- As our application grows bigger, we want to split it into multiple files, so called “modules”. A module may contain a class or a library of functions for a specific purpose
+
+- But eventually scripts became more and more complex, so the community invented a variety of ways to organize code into modules, special libraries to load modules on demand
+
+1. `AMD`: One of the most ancient module systems, initially implemented by the library `require.js`
+2. `CommonJS`: The module system created for `Node.js` server
+3. `UMD`: One more module system, suggested as a universal one, compatible with AMD and CommonJS
+
+### What is a module
+- A module is just a file. One script is one module
+- Modules can load each other and use special directives `export` and `import` to interchange functionality, call functions of one module from another one
+- `export` keyword labels variables and functions that should be accessible from outside the current module
+- `import` allows the import of functionality from other modules
+```JavaScript
+// sayHi.js
+export function sayHi(user) {
+  alert(`Hello, ${user}!`);
+}
+
+// main.js
+import {sayHi} from './sayHi.js';
+
+alert(sayHi); // function...
+sayHi('John'); // Hello, John!
+```
+- The `import` directive loads the module by path `./sayHi.js` relative to the current file, and assigns exported function `sayHi` to the corresponding variable
+- As modules support special keywords and features, we must tell the browser that a script should be treated as a module, by using the attribute `<script type="module">`
+
+### Core module features
+1. Always “use strict”
+- Modules always work in strict mode. E.g. assigning to an undeclared variable will give an error
+```JavaScript
+<script type="module">
+  a = 5; // error
+</script>
+```
+
+2. Module-level scope
+- Each module has its own top-level scope. In other words, top-level variables and functions from a module are not seen in other scripts
+- Modules should export what they want to be accessible from outside and import what they need
+- In other words, with modules we use import/export instead of relying on global variables
+
+3. A module is evaluated only the first time when imported
+- If the same module is imported into multiple other modules, its code is executed only once, upon the first import. Then its exports are given to all further importers
+- The one-time evaluation has important consequences, that we should be aware of
+```JavaScript
+// alert.js
+alert("Module is evaluated!");
+
+// Import the same module from different files
+// 1.js
+import `./alert.js`; // Module is evaluated!
+
+// 2.js
+import `./alert.js`; // (shows nothing)
+```
+
+4. In a module, “this” is undefined
+- In a module, top-level `this` is undefined
+- Compare it to non-module scripts, where this is a global object
 
 ### reference
+https://javascript.info/modules-intro#what-is-a-module
+
+https://www.freecodecamp.org/news/javascript-modules-a-beginner-s-guide-783f7d7a5fcc/
+
+https://www.typescriptlang.org/docs/handbook/2/modules.html
+
+## Data Structer
+
+### Array
+- The most basic of all data structures, an array stores data in memory for later use
+- Each array has a fixed number of cells decided on its creation, and each cell has a corresponding numeric index used to select its data
+
+#### Advantage
+1. Simple to create and use
+2. Foundational building block for complex data structures
+
+#### Disadvantage
+1. Fixed size
+2. Expensive to insert/delete or resequence values
+3. Inefficient to sort
+
+### Queues
+<img src="https://camo.githubusercontent.com/a98486bae83b4a5c7efcc361d1b1440d471c4d0f874b014aab59a7374b0fddf9/68747470733a2f2f75706c6f61642e77696b696d656469612e6f72672f77696b6970656469612f636f6d6d6f6e732f352f35322f446174615f51756575652e737667" width = "600" height = "300" alt="JavaScript Engine" align=center /> 
+
+- Queues are conceptually similar to stacks; both are sequential structures, but queues process elements in the order they were entered rather than the most recent element
+- As a result, queues can be thought of as a FIFO (First In, First Out) version of stacks. These are helpful as a buffer for requests, storing each request in the order it was received until it can be processed
+- For a visual, consider a single-lane tunnel: the first car to enter is the first car to exit. If other cars should wish to exit, but the first stops, all cars will have to wait for the first to exit before they can proceed
+
+#### Advantage
+1. Dynamic size
+2. Orders data in the order it was received
+3. Low runtime
+
+
+#### Disadvantage
+1. Can only retrieve the oldest element
+
+
+### Linked List
+
+<img src="https://camo.githubusercontent.com/731cd7c008dc159992195657c43871fa83529df498c2bd31babb4cfbac2d9e93/68747470733a2f2f75706c6f61642e77696b696d656469612e6f72672f77696b6970656469612f636f6d6d6f6e732f362f36642f53696e676c792d6c696e6b65642d6c6973742e737667" width = "300" height = "100" alt="JavaScript Engine" align=center /> 
+
+- Linked lists are a data structure which, unlike the previous three, does not use physical placement of data in memory
+- This means that, rather than indexes or positions, linked lists use a referencing system: elements are stored in nodes that contain a pointer to the next node, repeating until all nodes are linked
+
+#### Advantage
+1. Efficient insertion and removal of new elements
+2. Less complex than restructuring an array
+
+
+#### Disadvantage
+1. Uses more memory than arrays
+2. Inefficient to retrieve a specific element
+3. Inefficient to traverse the list backward
+
+### Trees
+<img src="https://www.educative.io/api/page/6094484883374080/image/download/4860454879887360" width = "600" height = "300" alt="JavaScript Engine" align=center /> 
+
+- Trees are another relation-based data structure, which specialize in representing hierarchical structures. Like a linked list, nodes contain both elements of data and pointers marking its relation to immediate nodes
+- This type of tree is defined by four strict rules
+1. The left subtree contains only nodes with elements lesser than the root
+2. The right subtree contains only nodes with elements greater than the root
+3. Left and right subtrees must also be a binary search tree. They must follow the above rules with the “root” of their tree
+4. There can be no duplicate nodes, i.e. no two nodes can have the same value
+
+#### Advantage
+1. Ideal for storing hierarchical relationships
+2. Dynamic size
+3. Quick at insert and delete operations
+4. In a binary search tree, inserted nodes are sequenced immediately
+5. Binary search trees are efficient at searches; length is only O(height)O(height)
+
+#### Disadvantage
+1. Slow to rearrange nodes
+2. Child nodes hold no information about their parent node
+3. Binary search trees are not as fast as the more complicated hash table
+4. Binary search trees can degenerate into linear search (scanning all elements) if not implemented with balanced subtrees
+
+### Hash Tables (Map)
+<img src="https://www.educative.io/api/page/6094484883374080/image/download/6745911163092992" width = "600" height = "300" alt="JavaScript Engine" align=center /> 
+
+- Hash tables are a complex data structure capable of storing large amounts of information and retrieving specific elements efficiently. This data structure relies on the concept of key/value pairs, where the “key” is a searched string and the “value” is the data paired with that key
+
+#### Advantage
+1. Key can be in any form, while array’s indices must be integers
+2. Highly efficient search function
+3. Constant number of operations for each search
+4. Constant cost for insertion or deletion operations 
+
+#### Disadvantage
+1. Collisions: an error caused when two keys convert to the same hash code or two hash codes point to the same value
+2. These errors can be common and often require an overhaul of the hash function
+
+### Reference
+https://github.com/trekhleb/javascript-algorithms
+
+https://www.educative.io/blog/javascript-data-structures#array
+
+https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/
+
+## Library
+- A JavaScript library is a library of pre-written JavaScript code that allows for easier development of JavaScript-based applications
+- The key difference between JavaScript libraries and frameworks is that libraries consist of functions that an application can call to perform a task, while a framework defines how a developer designs an application
+
+### The list of libraries
+1. `D3.js`
+- Many modern websites are data driven
+- The Data Driven Documents, or D3.js, library is unique in that it puts the data first
+
+2.  jQuery
+- jQuery has earned its long-running status as the reigning ruler of the webpage
+- Unlike other libraries, jQuery isn’t a complete solution
+
+3. Parsley
+- Form validation is an essential task. Because data is now so often analyzed by machines, clean data is more essential than ever. Cleaning the data after the fact is time consuming and never as accurate as getting the user to provide correct information in the first place
+- Parsley provides more form-validation techniques than just about any other JavaScript library. You choose the level of validation you need, but they can become quite complex
+
+4.  QUnit
+- QUnit is one of several unit-testing libraries available for JavaScript. Though some might consider it a bit dated, it’s relatively comprehensive and stands out with great community support and a short learning curve. The QUnit site provides a wealth of get-started information, including a complete tutorial on unit testing
+
+
+5. React
+- React provides the view portion. It doesn’t assume anything about the underlying technology stack that you’re using to model or control the data. All React is interested in is displaying the data on screen. With this in mind, it doesn’t rely on the browser Document Object Model (DOM), but instead uses a light virtual DOM that displays the information quickly
+
+### References
+https://en.wikipedia.org/wiki/JavaScript_library
+
+https://en.wikipedia.org/wiki/List_of_JavaScript_libraries
+
+https://newrelic.com/blog/best-practices/best-javascript-libraries-frameworks
+
+[W3School](https://www.w3schools.com/js/js_jquery_selectors.asp)
 
 ## Asynchronous Programming
 
@@ -1313,4 +1552,36 @@ JavaScript is an interpreted language, but not completely a yes. It was once dur
 ## reference
 https://blog.bitsrc.io/javascript-under-the-hood-632ccae06b27
 https://codeburst.io/javascript-under-the-hood-pt-1-the-global-environment-332c8494413c
+
+# The advantage and disadvantage of JavaScript
+## Advantage
+1. Speed: Client-side JavaScript is very fast because it can be run immediately within the client-side browser. Unless outside resources are required, JavaScript is unhindered by network calls to a backend server
+2. Simplicity: JavaScript is relatively simple to learn and implement
+3. Popularity: JavaScript is used everywhere on the web
+4. Interoperability: JavaScript plays nicely with other languages and can be used in a huge variety of applications
+5. Server Load: Being client-side reduces the demand on the website server
+6. Gives the ability to create rich interfaces
+
+## Disadvantage
+1. Client-Side Security: Because the code executes on the users’ computer, in some cases it can be exploited for malicious purposes. This is one reason some people choose to disable Javascript
+2. Browser Support: JavaScript is sometimes interpreted differently by different browsers. This makes it somewhat difficult to write cross-browser code
+
+## Compare with python
+- The key different are:
+1. JavaScript has no concept of mutable and immutable but Python has mutable and immutable data types
+2. JavaScript should be encoded as UTF-16 as it does not offer any built-in support for manipulating raw bytes, whereas Python source code is ASCII by default unless you are specifying any encoding format
+3. JavaScript uses curly brackets whereas Python language uses indentation
+4. JavaScript objects have properties that can be composed of underlying attributes which let you define a property, and in Python programming language, getter and setter functions are used to defining an attribute
+5. JavaScript helps you to build a website or native application whereas Python is for tasks related to data analytics, machine learning, and math-intensive operations
+
+## Compare with Java
+1. Java is compiled to a bytecode that is an intermediate form to be run by a JIT compiler. JavaScript was only interpreted at one time but is now often run through a JIT compiler
+2. Java is statically typed, while JavaScript is dynamically typed
+3. Java is strongly typed, while JavaScript isn’t
+4. Java is designed to support large applications with a robust namespace. JavaScript doesn’t offer it directly, so programmers have synthesized it
+5. Java once ran in browsers and servers but is largely limited to servers today. JavaScript once ran only in browsers but is now increasingly used on the server side too
+6. Both Java and JavaScript support many other languages. Cross-compilers convert many languages to run on Java’s JVM or JavaScript engines
+7. Java 8 now includes a mechanism for embedding JavaScript so Java can leverage several of JavaScript's benefits
+8. Java gives the programming explicit control over threading. JavaScript hides much of this with its call-and-response function structure
+
 
