@@ -6,6 +6,12 @@
 2. A family of programming languages—variants of Racket, and more
 3. A set of tools—for using a family of programming languages
 
+- Racket’s main tools are
+1. ***racket***: the core compiler, interpreter, and run-time system
+2. ***DrRacket***: the programming environment
+3. ***raco***: a command-line tool for executing Racket commands that install packages, build libraries, and more
+
+
 ## Syntax and semantics
 
 ## Data Structures and Libraries
