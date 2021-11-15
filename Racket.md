@@ -73,10 +73,134 @@ a-b-c+1-2-3
 ### Data Types
 
 #### Boolean
+- Racket has two distinguished constants to represent boolean values: `#t` for true and `#f` for false. Uppercase `#T` and `#F` are parsed as the same values, but the lowercase forms are preferred
+- The `boolean?` procedure recognizes the two boolean constants. In the result of a test expression for if, cond, and, or, etc., however, any value ***other than*** `#f` counts as true
+```racket
+> (= 2 (+ 1 1))
+#t
+
+> (boolean? #t)
+#t
+
+> (boolean? #f)
+#t
+
+> (boolean? "no")
+#f
+
+> (if "no" 1 0)
+1
+```
 
 #### Number
+- A Racket number is either exact or inexact
+- ***exact***
+1. An arbitrarily large or small integer, such as 5, 99999999999999999
+2. A rational that is exactly the ratio of two arbitrarily small or large integers, such as 1/2
+3. a complex number with exact real and imaginary parts (where the imaginary part is not zero), such as 1+2i or 1/2+3/4i
+
+- ***inexact ***
+1. an IEEE floating-point representation of a number, such as 2.0 or 3.14e+87, where the IEEE infinities and not-a-number are written +inf.0, -inf.0, and +nan.0 (or -nan.0)
+2. a complex number with real and imaginary parts that are IEEE floating-point representations, such as 2.0+3.0i or -inf.0+nan.0i
+
+- Inexact numbers print with a decimal point or exponent specifier, and exact numbers print as integers and fractions
+- The same conventions apply for reading number constants, but `#e` or `#i` can prefix a number to force its parsing as an exact or inexact number
+- The prefixes `#b`, `#o`, and `#x` specify binary, octal, and hexadecimal interpretation of digits
+```racket
+> 0.5
+0.5
+
+> #e0.5
+1/2
+
+> #x03BB
+955
+```
+
+- Computations that involve an inexact number produce inexact results, so that inexactness acts as a kind of taint on numbers
+- Racket offers no “inexact booleans,” so computations that branch on the comparison of inexact numbers can nevertheless produce exact results
+- The procedures `exact->inexact` and `inexact->exact` convert between the two types of numbers
+```racket
+> (/ 1 2)
+1/2
+
+> (/ 1 2.0)
+0.5
+
+> (if (= 3.0 2.999) 1 2)
+2
+
+> (inexact->exact 0.1)
+3602879701896397/36028797018963968
+```
+
+- Inexact results are also produced by procedures such as sqrt, log, and sin when an exact result would require representing real numbers that are not rational
+- Racket can represent only rational numbers and complex numbers with rational parts
+```racket
+> (sin 0)   ; rational...
+0
+
+> (sin 1/2) ; not rational...
+0.479425538604203
+```
 
 #### Character
+- A Racket character corresponds to a Unicode scalar value
+- Roughly, a scalar value is an unsigned integer whose representation fits into 21 bits, and that maps to some notion of a natural-language character or piece of a character
+- Although each Racket character corresponds to an integer, the character datatype is separate from numbers. The `char->integer` and `integer->char` procedures convert between scalar-value numbers and the corresponding character
+- A printable character normally prints as `#\` followed by the represented character. An unprintable character normally prints as `#\u` followed by the scalar value as hexadecimal number
+- A few characters are printed specially, for example, the space and linefeed characters print as `#\space` and `#\newline`
+```racket
+> (integer->char 65)
+#\A
+
+> (char->integer #\A)
+65
+
+> #\λ
+#\λ
+
+> #\u03BB
+#\λ
+
+> (integer->char 17)
+#\u0011
+
+> (char->integer #\space)
+32
+```
+
+- Racket provides several classification and conversion procedures on characters. Beware, however, that conversions on some Unicode characters work as a human would expect only when they are in a string 
+```racket
+> (char-alphabetic? #\A)
+#t
+
+> (char-numeric? #\0)
+#t
+
+> (char-whitespace? #\newline)
+#t
+
+> (char-downcase #\A)
+#\a
+
+> (char-upcase #\ß)
+#\ß
+```
+
+- The `char=?` procedure compares two or more characters
+- The `char-ci=?` compares characters ignoring case
+- The `eqv?` and `equal?` procedures behave the same as `char=?` on characters; use char=? when you want to more specifically declare that the values being compared are characters
+```racket
+> (char=? #\a #\A)
+#f
+
+> (char-ci=? #\a #\A)
+#t
+
+> (eqv? #\a #\A)
+#f
+```
 
 #### Unicode Strings
 
@@ -90,7 +214,516 @@ a-b-c+1-2-3
 
 ### Conditional Statements
 
+#### If statement
+- This is an `if` form
+```racket
+(if test-expr then-expr else-expr)
+```
+- The first `‹test-expr›` is always evaluated. If it produces a `#f` value, then the second `‹then-expr›` is evaluated for the result of the whole if expression, otherwise the third `‹else-expr›` is evaluated for the result.
+- An if form must have both a `then-expr` and an `else-expr`; the latter is ***not*** optional. To perform (or skip) side-effects based on a test-expr, use `when` or `unless`
+- Here are some examples
+```racket
+> (if (> 2 3)
+      "2 is bigger than 3"
+      "2 is smaller than 3")
+"2 is smaller than 3"
+```
+
+```racket
+(define (reply s)
+  (if (string-prefix? s "hello ")
+      "hi!"
+      "huh?"))
+ 
+
+> (reply "hello racket")
+"hi!"
+
+> (reply "λx:(μα.α→α).xx")
+"huh?"
+```
+
+- Complex conditionals can be formed by nesting `if` expressions
+```racket
+(define (reply-non-string s)
+  (if (string? s)
+      (if (string-prefix? s "hello ")
+          "hi!"
+          "huh?")
+      "huh?"))
+```
+
+##### `when`
+- This is an `when` form
+```racket
+(when test-expr body ...+)
+```
+- Evaluates `test-expr`. If the result is `#f`, then the result of the when expression is `#<void>`. Otherwise, the bodys are evaluated, and the last body is in tail position with respect to the when form
+- Here is a example
+```racket
+> (when (positive? -5)
+    (display "hi"))
+> (when (positive? 5)
+    (display "hi")
+    (display " there"))
+hi there
+```
+
+##### `unless`
+- This is an `unless` form
+```racket
+(unless test-expr body ...+)
+```
+- Equivalent to (when (not test-expr) body ...+)
+```racket
+> (unless (positive? 5)
+    (display "hi"))
+> (unless (positive? -5)
+    (display "hi")
+    (display " there"))
+hi there
+```
+
+#### `and` and `or`
+- Racket provides more readable shortcuts through the `and` and `or` forms
+```racket
+( and ‹expr›* )
+( or ‹expr›* )
+```
+- The `and` form short-circuits: it stops and returns `#f` when an expression produces `#f`, otherwise it keeps going
+- The `or` form produces `#f` if all of its `exprs` produce `#f`. Otherwise, it produces the first `#f` value from its `exprs`. As a special case, (or) produces #f
+
+- Here is an example for `and`
+```racket
+(define (reply-only-enthusiastic s)
+  (if (and (string? s)
+           (string-prefix? s "hello ")
+           (string-suffix? s "!"))
+      "hi!"
+      "huh?"))
+ 
+> (reply-only-enthusiastic "hello racket!")
+"hi!"
+
+> (reply-only-enthusiastic "hello racket")
+"huh?"
+```
+
+- Here is an example for `or`
+```racket
+> (define (got-milk? lst)
+    (and (not (null? lst))
+         (or (eq? 'milk (car lst))
+             (got-milk? (cdr lst))))) ; recurs only if needed
+> (got-milk? '(apple banana))
+#f
+
+> (got-milk? '(apple milk banana))
+#t
+```
+
+#### `cond`
+- The `cond` form chains a series of tests to select a result expression
+- The syntax of `cond` is as follows
+```racket
+(cond [test-expr body ...+]
+      ...)
+```
+- Each `test-expr` is evaluated in order. If it produces `#f`, the corresponding `bodys` are ignored, and evaluation proceeds to the next `test-expr`. As soon as a `test-expr` produces a `#t` value, the associated `bodys` are evaluated to produce the result for the `cond` form, and ***no*** further `test-exprs` are evaluated
+
+- The last `test-expr` in a `cond` can be replaced by `else`. In terms of evaluation, `else` serves as a synonym for `#t`, but it clarifies that the last clause is meant to catch all remaining cases. If `else` is not used, then it is possible that no `test-exprs` produce a `#t` value; in that case, the result of the `cond` expression is `#<void>`.
+
+- Here is an example:
+```racket
+(define (reply-more s)
+  (cond
+   [(string-prefix? s "hello ")
+    "hi!"]
+   [(string-prefix? s "goodbye ")
+    "bye!"]
+   [(string-suffix? s "?")
+    "I don't know"]
+   [else "huh?"]))
+ 
+
+> (reply-more "hello racket")
+"hi!"
+
+> (reply-more "goodbye cruel world")
+"bye!"
+
+> (reply-more "what is your favorite color?")
+"I don't know"
+
+> (reply-more "mine is lime green")
+"huh?"
+```
+
+- The use of square brackets for `cond` clauses is a convention. In Racket, parentheses and square brackets are actually interchangeable, as long as `(` is matched with `)` and `[` is matched with `]`
+
+##### The full syntax of `cond`
+- The full syntax of cond includes two more kinds of clauses
+```racket
+(cond cond-clause ...)
+ 
+cond-clause = [test-expr then-body ...+]
+ 	 	| [else then-body ...+]
+ 	 	| [test-expr => proc-expr]
+ 	 	| [test-expr]
+```
+- The `=>` variant captures the true result of its `test-expr` and passes it to the result of the `proc-expr`, which must be a function of one argument
+```racket
+> (define (after-groucho lst)
+    (cond
+      [(member "Groucho" lst) => cdr]
+      [else (error "not there")]))
+> (after-groucho '("Harpo" "Groucho" "Zeppo"))
+'("Zeppo")
+
+> (after-groucho '("Harpo" "Zeppo"))
+not there
+```
+
 ### Functions
+#### Function calls
+- Function calls are called procedure applications in more traditional terminology
+- The syntax of a function call is
+```racket
+(proc-expr arg-expr ...)
+```
+- When `proc-expr` is not an identifier that is bound as a syntax transformer
+- Here are some examples:
+1. `string-append`: append strings
+```racket
+> (string-append "rope" "twine" "yarn")
+"ropetwineyarn"
+```
+
+2. `substring`: extract a substring
+```racket
+> (substring "corduroys" 0 4)
+"cord"
+```
+
+3. `string-prefix`: recognize string prefix/suffix
+```racket
+> (string-prefix? "shoelace" "shoe")
+#t
+
+> (string-suffix? "shoelace" "shoe")
+#f
+```
+
+4. `string`: recognize strings
+```racket
+> (string? "Ceci n'est pas une string.")
+#t
+
+> (string? 1)
+#f
+```
+
+5. `sqrt`: find a square root
+```racket
+> (sqrt 16)
+4
+
+> (sqrt -16)
+0+4i
+```
+
+6. `+`: add numbers
+```racket
+> (+ 1 2)
+3
+```
+
+7. `-`: subtract numbers
+```racket
+> (- 2 1)
+1
+```
+
+8. `<`: compare numbers
+```racket
+> (< 2 1)
+#f
+
+> (>= 2 1)
+#t
+```
+
+9. `number`: recognize numbers
+```racket
+> (number? "c'est une number")
+#f
+
+> (number? 1)
+#t
+```
+
+10. `equal`: compare anything
+```racket
+> (equal? 6 "half dozen")
+#f
+
+> (equal? 6 6)
+#t
+
+> (equal? "half dozen" "half dozen")
+#t
+```
+
+#### Evaluation Order and Arity
+- A function call is evaluated by first evaluating the `proc-expr` and all `arg-exprs` in order (left to right). Then, if `proc-expr` produces a function that accepts ***as many arguments as*** supplied `arg-exprs`, the function is called. Otherwise, an exception is raised
+```racket
+> (cons 1 null)
+'(1)
+
+> (+ 1 2 3)
+6
+
+> (cons 1 2 3)
+;cons: arity mismatch, 
+;the expected number of arguments does not match the given
+;number
+;  expected: 2
+;  given: 3
+
+> (1 2 3)
+;application: not a procedure,
+;expected a procedure that can be applied to arguments
+;  given: 1
+```
+
+-Some functions, such as `cons`, accept a fixed number of arguments. Some functions, such as `+` or `list`, accept any number of arguments. Some functions accept a range of argument counts, for example `substring` accepts either two or three arguments. A function’s `arity` is the number of arguments that it accepts
+
+#### Keyword Arguments
+- Some functions accept keyword arguments in addition to by-position arguments
+```racket
+(proc-expr arg ...)
+arg = arg-expr
+    | arg-keyword arg-expr
+```
+
+- For example:
+```racket
+(go "super.rkt" #:mode 'fast)
+```
+
+#### The apply Function
+- The syntax for function calls supports any number of arguments, but a specific call always specifies a fixed number of arguments. As a result, a function that takes a list of arguments cannot directly apply a function like `+` to all of the items in a list
+- The `apply` function offers a way around this restriction. It takes a function and a list argument, and it applies the function to the values in the list
+```racket
+(define (avg lst)
+  (/ (apply + lst) (length lst)))
+ 
+> (avg '(1 2 3))
+2
+
+> (avg '(1 2))
+3/2
+
+> (avg '(1 2 3 4))
+5/2
+```
+
+- As a convenience, the apply function accepts additional arguments between the function and the list. The additional arguments are effectively consed onto the argument list
+```racket
+(define (anti-sum lst)
+  (apply - 0 lst))
+ 
+> (anti-sum '(1 2 3))
+-6
+```
+
+- The apply function accepts keyword arguments, too, and it passes them along to the called function
+```racket
+(apply go #:mode 'fast '("super.rkt"))
+(apply go '("super.rkt") #:mode 'fast)
+```
+
+### Function: lambda
+- A lambda expression creates a function
+- A lambda expression has the form
+```racket
+(lambda (arg-id ...)
+  body ...+)
+```
+- A lambda form with n `arg-ids` accepts n argument
+
+#### Declaring a Rest Argument
+- A `lambda` expression can also have the form
+```racket
+(lambda rest-id
+  body ...+)
+```
+- a `lambda` expression can have a single `rest-id` that is not surrounded by parentheses. The resulting function accepts any number of arguments, and the arguments are put into a list bound to `rest-id`
+```racket
+> ((lambda x x)
+   1 2 3)
+'(1 2 3)
+
+> ((lambda x x))
+'()
+
+> ((lambda x (car x))
+   1 2 3)
+1
+```
+- Functions with a `rest-id` often use `apply` to call another function that accepts any number of arguments
+```racket
+(define max-mag
+  (lambda nums
+    (apply max (map magnitude nums))))
+ 
+> (max 1 -2 0)
+1
+
+> (max-mag 1 -2 0)
+2
+```
+
+- The lambda form also supports required arguments combined with a `rest-id`
+```racket
+(lambda (arg-id ...+ . rest-id)
+  body ...+)
+```
+- The result of this form is a function that requires at least as many arguments as `arg-ids`, and also accepts any number of additional arguments
+- A `rest-id` variable is sometimes called a `rest argument`, because it accepts the `rest` of the function arguments
+```racket
+(define max-mag
+  (lambda (num . nums)
+    (apply max (map magnitude (cons num nums)))))
+ 
+> (max-mag 1 -2 0)
+2
+
+> (max-mag)
+;max-mag: arity mismatch;
+;the expected number of arguments does not match the given
+;number
+;  expected: at least 1
+;  given: 0
+```
+
+#### Declaring Optional Arguments
+- Instead of just an identifier, an argument (other than a rest argument) in a lambda form can be specified with an identifier and a default value
+```racket
+(lambda gen-formals
+  body ...+)
+ 
+  gen-formals = (arg ...)
+              | rest-id
+              | (arg ...+ . rest-id)
+ 	 	 	 	 
+    arg = arg-id
+              | [arg-id default-expr]
+```
+- An argument of the form `[arg-id default-expr]` is ***optional***. When the argument is not supplied in an application, `default-expr` produces the default value. The `default-expr` can refer to any preceding `arg-id`, and every following `arg-id` must have a default as well
+```racket
+(define greet
+  (lambda (given [surname "Smith"])
+    (string-append "Hello, " given " " surname)))
+ 
+> (greet "John")
+"Hello, John Smith"
+
+> (greet "John" "Doe")
+"Hello, John Doe"
+
+(define greet
+  (lambda (given [surname (if (equal? given "John")
+                              "Doe"
+                              "Smith")])
+    (string-append "Hello, " given " " surname)))
+ 
+
+> (greet "John")
+"Hello, John Doe"
+
+> (greet "Adam")
+"Hello, Adam Smith"
+```
+
+#### Declaring Keyword Arguments
+- A `lambda` form can declare an argument to be passed by keyword, instead of position. Keyword arguments can be mixed with by-position arguments, and default-value expressions can be supplied for either kind of argument
+```racket
+(lambda gen-formals
+  body ...+)
+ 
+  gen-formals = (arg ...)
+              | rest-id
+              | (arg ...+ . rest-id)
+ 	 	 	 	 
+    arg = arg-id
+              | [arg-id default-expr]
+              | arg-keyword arg-id
+              | arg-keyword [arg-id default-expr]
+```
+- An argument specified as arg-keyword `arg-id` is supplied by an application using the same `arg-keyword`. The position of the keyword–identifier pair in the argument list does not matter for matching with arguments in an application, because it will be matched to an argument value by keyword instead of by position
+```racket
+(define greet
+  (lambda (given #:last surname)
+    (string-append "Hello, " given " " surname)))
+ 
+
+> (greet "John" #:last "Smith")
+"Hello, John Smith"
+
+> (greet #:last "Doe" "John")
+"Hello, John Doe"
+```
+
+- An arg-keyword `[arg-id default-expr]` argument specifies a keyword-based argument with a default value
+```racket
+(define greet
+  (lambda (#:hi [hi "Hello"] given #:last [surname "Smith"])
+    (string-append hi ", " given " " surname)))
+ 
+> (greet "John")
+"Hello, John Smith"
+
+> (greet "Karl" #:last "Marx")
+"Hello, Karl Marx"
+
+> (greet "John" #:hi "Howdy")
+"Howdy, John Smith"
+
+> (greet "Karl" #:last "Marx" #:hi "Guten Tag")
+"Guten Tag, Karl Marx"
+```
+
+#### Arity-Sensitive Functions: case-lambda
+- The `case-lambda` form creates a function that can have completely different behaviors depending on the number of arguments that are supplied. A case-lambda expression has the form
+```racket
+(case-lambda
+  [formals body ...+]
+  ...)
+ 
+  formals = (arg-id ...)
+ 	  | rest-id
+ 	   | (arg-id ...+ . rest-id)
+```
+- where each `[formals body ...+]` is analogous to (`lambda` formals body ...+). Applying a function produced by `case-lambda` is like applying a lambda for the first case that matches the number of given arguments
+```racket
+(define greet
+  (case-lambda
+    [(name) (string-append "Hello, " name)]
+    [(given surname) (string-append "Hello, " given " " surname)]))
+ 
+> (greet "John")
+"Hello, John"
+
+> (greet "John" "Smith")
+"Hello, John Smith"
+
+> (greet)
+;greet: arity mismatch;
+; the expected number of arguments does not match the given
+;number
+;  given: 0
+```
 
 ### Objects, Arrays, and Classes
 
