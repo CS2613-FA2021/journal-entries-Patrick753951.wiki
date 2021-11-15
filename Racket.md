@@ -11,10 +11,27 @@
 2. ***DrRacket***: the programming environment
 3. ***raco***: a command-line tool for executing Racket commands that install packages, build libraries, and more
 
-
 ## Syntax and semantics
 
+### Comments
+
+### Values, Types, and Operators
+
+### Conditional Statements
+
+### Functions
+
+### Objects, Arrays, and Classes
+
+### Anonymous Functions
+
 ## Data Structures and Libraries
+
+### Data Structer
+
+### Library
+
+### Asynchronous Programming
 
 ## Supported Paradigms
 
