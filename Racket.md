@@ -203,10 +203,130 @@ a-b-c+1-2-3
 ```
 
 #### Unicode Strings
+- A string is a fixed-length array of `characters`
+- It prints using double quotes, where double quote and backslash characters within the string are escaped with backslashes
+- Other common string escapes are supported, including `\n` for a linefeed, `\r` for a carriage return, octal escapes using `\` followed by up to three octal digits, and hexadecimal escapes with `\u`(up to four digits)
+```racket
+> "Apple"
+"Apple"
+
+> "\u03BB"
+"λ"
+
+> (display "Apple")
+Apple
+
+> (display "a \"quoted\" thing")
+a "quoted" thing
+
+> (display "two\nlines")
+two
+
+lines
+
+> (display "\u03BB")
+λ
+```
+
+- Strings written directly as expressions are immutable, but most other strings are mutable
+- The `make-string` procedure creates a mutable string given a length and optional fill character
+- The `string-ref` procedure accesses a character from a string (with 0-based indexing)
+- The string-set! procedure changes a character in a mutable string
+```racket
+> (string-ref "Apple" 0)
+#\A
+
+> (define s (make-string 5 #\.))
+> s
+"....."
+
+> (string-set! s 2 #\λ)
+> s
+"..λ.."
+```
 
 #### Byte and Byte String
+- A `byte` is an exact integer between 0 and 255
+- The `byte?` predicate recognizes numbers that represent bytes
+```racket
+> (byte? 0)
+#t
+
+> (byte? 256)
+#f
+```
+
+- A `byte string` is similar to a `string` but its content is a sequence of bytes instead of characters
+- The printed form of a byte string supports such uses in particular, but prefixed with a `#`
+```racket
+> #"Apple"
+#"Apple"
+
+> (bytes-ref #"Apple" 0)
+65
+
+> (make-bytes 3 65)
+#"AAA"
+
+> (define b (make-bytes 2 0))
+> b
+#"\0\0"
+
+> (bytes-set! b 0 1)
+> (bytes-set! b 1 255)
+> b
+#"\1\377"
+```
+
+- The display form of a byte string writes its raw bytes to the current output port
+```racket
+> (display #"Apple")
+Apple
+
+> (display "\316\273")  ; same as "Î»"
+Î»
+
+> (display #"\316\273") ; UTF-8 encoding of λ
+λ
+```
+
+- Racket supports three kinds of encodings directly: `UTF-8`, `Latin-1`, and the `current locale’s encoding`
+- General facilities for byte-to-byte conversions fill the gap to support arbitrary string encodings
+```racket
+> (bytes->string/utf-8 #"\316\273")
+"λ"
+
+> (bytes->string/latin-1 #"\316\273")
+"Î»"
+
+> (parameterize ([current-locale "C"])  ; C locale supports ASCII,
+    (bytes->string/locale #"\316\273")) ; only, so...
+bytes->string/locale: byte string is not a valid encoding
+
+for the current locale
+
+  byte string: #"\316\273"
+
+> (let ([cvt (bytes-open-converter "cp1253" ; Greek code page
+                                   "UTF-8")]
+        [dest (make-bytes 2)])
+    (bytes-convert cvt #"\353" 0 1 dest)
+    (bytes-close-converter cvt)
+    (bytes->string/utf-8 dest))
+"λ"
+```
 
 #### Symbol
+- A `symbol` is an atomic value that prints like an identifier preceded with `'`
+```racket
+> 'a
+'a
+
+> (symbol? 'a)
+#t
+```
+
+- 
 
 #### Keyword
 
