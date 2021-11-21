@@ -389,7 +389,7 @@ Apple
     #:exists 'replace)
 ```
 
-### Operators- 
+### Operators
 - `*`: To compute the product of all of the input numbers
 - `+`: To compute the sum of the input numbers
 - `-`: Yo subtract the second (and following) number(s) from the first
@@ -961,35 +961,6 @@ arg = arg-expr
 (class* superclass-expr (interface-expr ...) decl-or-expr ...)
 ```
 
-### Anonymous Functions with lambda
-- In Racket, you can use a `lambda` expression to produce a function directly
-- The `lambda` form is followed by identifiers for the function’s arguments, and then the function’s body expressions
-```racket
-( lambda ( ‹id›* ) ‹expr›+ )
-```
-
-- Evaluating a `lambda` form by itself produces a function
-```racket
-> (lambda (s) (string-append s "!"))
-#<procedure>
-```
-
-- Another use of `lambda` is as a result for a function that generates functions
-```racket
-(define (make-add-suffix s2)
-  (lambda (s) (string-append s s2)))
- 
-
-> (twice (make-add-suffix "!") "hello")
-"hello!!"
-
-> (twice (make-add-suffix "?!") "hello")
-"hello?!?!"
-
-> (twice (make-add-suffix "...") "hello")
-"hello......"
-```
-
 ## Data Structures and Libraries
 
 ### Data Structer
@@ -1180,16 +1151,81 @@ hash-ref: no value found for key
 (hash 1 (srcloc "file.rkt" 1 0 1 8))
 ```
 
-#### Boxes
-
-#### Void and Undefined
-
 ### Library
+- Each Racket module typically resides in its own file
+```racket
+#lang racket
+ 
+(provide print-cake)
+ 
+; draws a cake with n candles
+(define (print-cake n)
+  (show "   ~a   " n #\.)
+  (show " .-~a-. " n #\|)
+  (show " | ~a | " n #\space)
+  (show "---~a---" n #\-))
+ 
+(define (show fmt n ch)
+  (printf fmt (make-string n ch))
+  (newline))
+```
 
-### Asynchronous Programming
+- Then, other modules can import `"cake.rkt"` to use the `print-cake` function
+```racket
+#lang racket
+ 
+(require "cake.rkt")
+ 
+(print-cake (random 30))
+```
+
+- The relative reference `"cake.rkt"` in the import `(require "cake.rkt")` works if the `"cake.rkt"` and `"random-cake.rkt"` modules are in the same directory
 
 ## Supported Paradigms
+1. Functional programming
+2. Procedural programming
+3. Modular programming
+4. Object-oriented programming
+5. Logic programming
+6. Reflective programming
+7. Meta programming
+8. Literate programming
+
+### Reference
+
+[Wiki](https://en.wikipedia.org/wiki/Programming_paradigm#Support_for_multiple_paradigms)
+
+[Detail of Support Paradigms](http://people.cs.aau.dk/~normark/prog3-03/html/notes/paradigms_themes-paradigm-overview-section.html)
+
+[Quora](https://www.quora.com/Can-one-programming-language-have-all-the-paradigms-Is-there-anyway-to-put-more-and-more-paradigms-into-one-programming-language)
 
 ## Under the Hood
 
+### macros
+- Lisp programs are lists of atoms
+- Where an atom is some indivisible unit of syntax, like a literal value or a variable name (“symbol”). A complex Lisp program is made up of many lists nested inside each other. Here’s a function definition, for example
+- A pattern-based macro replaces any code that matches a pattern to an expansion that uses parts of the original syntax that match parts of the pattern
+
 ## The advantage and disadvantage of Racket
+- Racket embodied nine new ideas
+1. Conditionals: A conditional is an if-then-else construct
+2. A function type: In Racket, functions are first class objects-- they're a data type just like integers, strings, etc, and have a literal representation, can be stored in variables, can be passed as arguments, and so on
+3. Recursion: Recursion existed as a mathematical concept before Lisp of course, but Racket was the first programming language to support it
+4. A new concept of variables: In Racket, all variables are effectively pointers
+5. Garbage-collection
+6. Programs composed of expressions: Racket programs are trees of expressions, each of which returns a value
+7. A symbol type: Symbols differ from strings in that you can test equality by comparing a pointer
+8. A notation for code using trees of symbols
+9. The whole language always available: There is no real distinction between read-time, compile-time, and runtime
+
+- The disadvantage of Racket
+1. High difficulty: Racket's macros have repeatedly made me desperate, and it feels more difficult than C++ template metaprogramming
+2. Less use: A search will find that there are very few companies using Racket and very few job opportunities
+3. Many dialects: Racket has its own strengths and difficult choices
+4. Implementation Miscellaneous: When Racket is selected, there are more than a dozen open source and commercial implementations to be selected
+5. Editor unfamiliar: For the open source Racket implementation, Emacs is currently the only option, but I hate the heavy use of the Ctrl key in Emacs
+
+### Reference
+[Advantage](http://www.paulgraham.com/diff.html)
+
+[Disadvantage](https://blog.csdn.net/weixin_39767322/article/details/110816378?utm_medium=distribute.pc_relevant.none-task-blog-2~default~baidujs_utm_term~default-9.no_search_link&spm=1001.2101.3001.4242.6)
