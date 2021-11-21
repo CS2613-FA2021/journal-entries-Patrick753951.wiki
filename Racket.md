@@ -326,11 +326,74 @@ for the current locale
 #t
 ```
 
-- 
+- Any string can be supplied to `string->symbol` to obtain the corresponding symbol
+- For reader input, any character can appear directly in an identifier, except for whitespace and the following special characters
+- `(` `)` `[` `]` `{` `}` `"` `,` `'` ``` `;` `#` `|` `\`
+- Whitespace or special characters can be included in an identifier by quoting them with `|` or `\`
+```racket
+> (string->symbol "one, two")
+'|one, two|
+
+> (string->symbol "6")
+'|6|
+```
+
+- The `write` function prints a symbol without a `'` prefix
+```racket
+> (write 'Apple)
+Apple
+
+> (display 'Apple)
+Apple
+
+> (write '|6|)
+|6|
+
+> (display '|6|)
+6
+```
+
+- The `gensym` and `string->uninterned-symbol` procedures generate fresh `uninterned` symbols that are not equal to any previously interned or uninterned symbol
+```racket
+> (define s (gensym))
+> s
+'g42
+
+> (eq? s 'g42)
+#f
+
+> (eq? 'a (string->uninterned-symbol "a"))
+#f
+```
 
 #### Keyword
+- A keyword value is similar to a symbol, but its printed form is prefixed with `#:`
+```racket
+> (string->keyword "apple")
+'#:apple
+
+> '#:apple
+'#:apple
+
+> (eq? '#:apple (string->keyword "apple"))
+#t
+```
+
+- Keywords are intended for use as special markers in argument lists and in certain syntactic forms
+- For run-time flags and enumerations, use symbols instead of keywords
+```racket
+> (define dir (find-system-path 'temp-dir)) ; not '#:temp-dir
+> (with-output-to-file (build-path dir "stuff.txt")
+    (lambda () (printf "example\n"))
+    ; optional #:mode argument can be 'text or 'binary
+    #:mode 'text
+    ; optional #:exists argument can be 'replace, 'truncate, ...
+    #:exists 'replace)
+```
 
 ### Operators
+
+#### [Racket Operators](https://download.racket-lang.org/docs/5.0/html/htdp-langs/beginner-abbr-prim-ops.html)
 
 ### Conditional Statements
 
