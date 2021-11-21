@@ -68,8 +68,6 @@ john-jacob-jingleheimer-schmidt
 a-b-c+1-2-3
 ```
 
-### Values
-
 ### Data Types
 
 #### Boolean
@@ -391,9 +389,20 @@ Apple
     #:exists 'replace)
 ```
 
-### Operators
+### Operators- 
+- `*`: To compute the product of all of the input numbers
+- `+`: To compute the sum of the input numbers
+- `-`: Yo subtract the second (and following) number(s) from the first
+- `/`: To divide the first by the second (and all following) number
+- `<`: To compare real numbers for less-than
+- `<=`: To compare real numbers for less-than or equality
+- `=`: To compare numbers for equality
+- `>`: To compare real numbers for greater-than
+- `>=`: To compare real numbers for greater-than or equality
 
-#### [Racket Operators](https://download.racket-lang.org/docs/5.0/html/htdp-langs/beginner-abbr-prim-ops.html)
+#### Reference
+
+[Racket Operators](https://download.racket-lang.org/docs/5.0/html/htdp-langs/beginner-abbr-prim-ops.html)
 
 ### Conditional Statements
 
@@ -908,13 +917,272 @@ arg = arg-expr
 ;  given: 0
 ```
 
-### Objects, Arrays, and Classes
+### Classes
+- A class expression denotes a first-class value, just like a lambda expression
+```racket
+(class superclass-expr decl-or-expr ...)
+```
+- The `superclass-expr` determines the superclass for the new class
+- Each `decl-or-expr` is either a declaration related to methods, fields, and initialization arguments, or it is an expression that is evaluated each time that the class is instantiated
+- By convention, class names end with `%`
+```racket
+(class object%
+  (init size)                ; initialization argument
+ 
+  (define current-size size) ; field
+ 
+  (super-new)                ; superclass initialization
+ 
+  (define/public (get-size)
+    current-size)
+ 
+  (define/public (grow amt)
+    (set! current-size (+ amt current-size)))
+ 
+  (define/public (eat other-fish)
+    (grow (send other-fish get-size))))
+```
 
-### Anonymous Functions
+- The size initialization argument must be supplied via a named argument when instantiating the class through the `new` form
+```racket
+(new (class object% (init size) ....) [size 10])
+```
+
+#### Interfaces
+- Interfaces are useful for checking that an object or a class implements a set of methods with a particular behavior
+- This use of interfaces is helpful even without a static type system
+- An interface in Racket is created using the `interface` form
+```racket
+(interface (superinterface-expr ...) id ...)
+```
+
+- To declare that a class implements an interface, the `class*` form must be used instead of `class`
+```racket
+(class* superclass-expr (interface-expr ...) decl-or-expr ...)
+```
+
+### Anonymous Functions with lambda
+- In Racket, you can use a `lambda` expression to produce a function directly
+- The `lambda` form is followed by identifiers for the function’s arguments, and then the function’s body expressions
+```racket
+( lambda ( ‹id›* ) ‹expr›+ )
+```
+
+- Evaluating a `lambda` form by itself produces a function
+```racket
+> (lambda (s) (string-append s "!"))
+#<procedure>
+```
+
+- Another use of `lambda` is as a result for a function that generates functions
+```racket
+(define (make-add-suffix s2)
+  (lambda (s) (string-append s s2)))
+ 
+
+> (twice (make-add-suffix "!") "hello")
+"hello!!"
+
+> (twice (make-add-suffix "?!") "hello")
+"hello?!?!"
+
+> (twice (make-add-suffix "...") "hello")
+"hello......"
+```
 
 ## Data Structures and Libraries
 
 ### Data Structer
+
+#### Pairs and Lists
+- A pair joins two arbitrary values
+- Pairs are immutable
+- The `cons` procedure constructs pairs
+- The `car` and `cdr` procedures extract the first and second elements of the pair
+```racket
+> (cons 1 2)
+'(1 . 2)
+
+> (cons (cons 1 2) 3)
+'((1 . 2) . 3)
+
+> (car (cons 1 2))
+1
+
+> (cdr (cons 1 2))
+2
+
+> (pair? (cons 1 2))
+#t
+```
+
+- A list is a combination of pairs that creates a linked list
+- More precisely, a list is either the empty list `null`, or it is a pair whose first element is a list element and whose second element is a list
+- The `list?` predicate recognizes lists
+- The `null?` predicate recognizes the empty list
+```racket
+> null
+'()
+
+> (cons 0 (cons 1 (cons 2 null)))
+'(0 1 2)
+
+> (list? null)
+#t
+
+> (list? (cons 1 (cons 2 null)))
+#t
+
+> (list? (cons 1 2))
+#f
+```
+
+- The `write` and `display` functions print a pair or list without a leading `'`, `cons`, `list`, or `list*`
+- There is no difference between `write` and `display` for a pair or list, except as they apply to elements of the list
+```racket
+> (write (cons 1 2))
+(1 . 2)
+
+> (display (cons 1 2))
+(1 . 2)
+
+> (write null)
+()
+
+> (display null)
+()
+
+> (write (list 1 2 "3"))
+(1 2 "3")
+
+> (display (list 1 2 "3"))
+(1 2 3)
+```
+
+- Among the most important predefined procedures on lists are those that iterate through the list’s elements
+```racket
+> (map (lambda (i) (/ 1 i))
+       '(1 2 3))
+'(1 1/2 1/3)
+
+> (andmap (lambda (i) (i . < . 3))
+         '(1 2 3))
+#f
+
+> (ormap (lambda (i) (i . < . 3))
+         '(1 2 3))
+#t
+
+> (filter (lambda (i) (i . < . 3))
+          '(1 2 3))
+'(1 2)
+
+> (foldl (lambda (v i) (+ v i))
+         10
+         '(1 2 3))
+16
+
+> (for-each (lambda (i) (display i))
+            '(1 2 3))
+123
+
+> (member "Keys"
+          '("Florida" "Keys" "U.S.A."))
+'("Keys" "U.S.A.")
+
+> (assoc 'where
+         '((when "3:30") (where "Florida") (who "Mickey")))
+'(where "Florida")
+```
+
+#### Vectors
+- A vector is a fixed-length array of arbitrary values
+- Like strings, a vector is either mutable or immutable, and vectors written directly as expressions are immutable
+- Vector supports constant-time access and update of its elements
+- A vector prints similar to a list but a vector is prefixed with `#` after `'`, or it uses `vector` if one of its elements cannot be expressed with quote
+- For a vector as an expression, an optional length can be supplied
+- Also, a vector as an expression implicitly quotes the forms for its content, which means that identifiers and parenthesized forms in a vector constant represent symbols and lists
+```racket
+> #("a" "b" "c")
+'#("a" "b" "c")
+
+> #(name (that tune))
+'#(name (that tune))
+
+> #4(baldwin bruce)
+'#(baldwin bruce bruce bruce)
+
+> (vector-ref #("a" "b" "c") 1)
+"b"
+
+> (vector-ref #(name (that tune)) 1)
+'(that tune)
+```
+
+- Vectors can be converted to lists and vice versa via `vector->list` and `list->vector`
+```racket
+> (list->vector (map string-titlecase
+                     (vector->list #("three" "blind" "mice"))))
+'#("Three" "Blind" "Mice")
+```
+
+#### Hash Tables
+- A hash table implements a mapping from keys to values, where both keys and values can be arbitrary Racket values, and access and update to the table are normally constant-time operations
+- Keys are compared using `equal?`, `eqv?`, or `eq?`, depending on whether the hash table is created with `make-hash`, `make-hasheqv`, or `make-hasheq`
+```racket
+> (define ht (make-hash))
+> (hash-set! ht "apple" '(red round))
+> (hash-set! ht "banana" '(yellow long))
+> (hash-ref ht "apple")
+'(red round)
+
+> (hash-ref ht "coconut")
+hash-ref: no value found for key
+
+  key: "coconut"
+
+> (hash-ref ht "coconut" "not there")
+"not there"
+```
+
+- The `hash`, `hasheqv`, and `hasheq` functions create immutable hash tables from an initial set of keys and values
+- Immutable hash tables can be extended with `hash-set`
+```racket
+> (define ht (hash "apple" 'red "banana" 'yellow))
+> (hash-ref ht "apple")
+'red
+
+> (define ht2 (hash-set ht "coconut" 'brown))
+> (hash-ref ht "coconut")
+hash-ref: no value found for key
+
+  key: "coconut"
+
+> (hash-ref ht2 "coconut")
+'brown
+```
+
+- A literal immutable hash table can be written as an expression by using `#hash` (for an `equal?`-based table), `#hasheqv` (for an `eqv?`-based table), or `#hasheq` (for an `eq?`-based table)
+```racket
+> (define ht #hash(("apple" . red)
+                   ("banana" . yellow)))
+> (hash-ref ht "apple")
+'red
+```
+
+- Both mutable and immutable hash tables print like immutable hash tables
+```racket
+> #hash(("apple" . red)
+        ("banana" . yellow))
+'#hash(("apple" . red) ("banana" . yellow))
+
+> (hash 1 (srcloc "file.rkt" 1 0 1 (+ 4 4)))
+(hash 1 (srcloc "file.rkt" 1 0 1 8))
+```
+
+#### Boxes
+
+#### Void and Undefined
 
 ### Library
 
