@@ -1,4 +1,4 @@
-# Racket <img src="https://zh.wikipedia.org/wiki/Racket#/media/File:Racket-logo.svg" width = "100" height = "100" alt="Racket" align=center /> 
+# Racket <img src="https://img1.baidu.com/it/u=1202824151,2405246863&fm=26&fmt=auto" width = "100" height = "100" alt="Racket" align=center /> 
 
 ## Introduction
 - Racket is
@@ -19,10 +19,12 @@
 #! /usr/bin/env racket
 ```
 
+### Reference
+[Racket Guide](https://docs.racket-lang.org/guide/index.html)
+
 ## Syntax and semantics
 
 ### Comments
-
 #### Simple Definitions and Expressions
 - A program module is written as
 ```racket
@@ -67,6 +69,9 @@ Hfuhruhurr&Uumellmahaye
 john-jacob-jingleheimer-schmidt
 a-b-c+1-2-3
 ```
+
+### Reference
+[Racket Guide](https://docs.racket-lang.org/guide/index.html)
 
 ### Data Types
 
@@ -389,6 +394,9 @@ Apple
     #:exists 'replace)
 ```
 
+#### Reference
+[Racket Guide](https://docs.racket-lang.org/guide/index.html)
+
 ### Operators
 - `*`: To compute the product of all of the input numbers
 - `+`: To compute the sum of the input numbers
@@ -575,6 +583,9 @@ cond-clause = [test-expr then-body ...+]
 > (after-groucho '("Harpo" "Zeppo"))
 not there
 ```
+
+#### Reference
+[Racket Guide](https://docs.racket-lang.org/guide/index.html)
 
 ### Functions
 #### Function calls
@@ -917,6 +928,9 @@ arg = arg-expr
 ;  given: 0
 ```
 
+#### Reference
+[Racket Guide](https://docs.racket-lang.org/guide/index.html)
+
 ### Classes
 - A class expression denotes a first-class value, just like a lambda expression
 ```racket
@@ -949,6 +963,10 @@ arg = arg-expr
 ```
 
 #### Interfaces
+
+<img src="https://math.hws.edu/javanotes/c5/multiple-inheritance.png" width = "500" height = "500" alt="Interfaces" align=center /> 
+
+
 - Interfaces are useful for checking that an object or a class implements a set of methods with a particular behavior
 - This use of interfaces is helpful even without a static type system
 - An interface in Racket is created using the `interface` form
@@ -960,6 +978,9 @@ arg = arg-expr
 ```racket
 (class* superclass-expr (interface-expr ...) decl-or-expr ...)
 ```
+
+#### Reference
+[Racket Guide](https://docs.racket-lang.org/guide/index.html)
 
 ## Data Structures and Libraries
 
@@ -1098,6 +1119,9 @@ arg = arg-expr
 ```
 
 #### Hash Tables
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Hash_table_5_0_1_1_1_1_1_LL.svg/450px-Hash_table_5_0_1_1_1_1_1_LL.svg.png" width = "500" height = "800" alt="Interfaces" align=center /> 
+
 - A hash table implements a mapping from keys to values, where both keys and values can be arbitrary Racket values, and access and update to the table are normally constant-time operations
 - Keys are compared using `equal?`, `eqv?`, or `eq?`, depending on whether the hash table is created with `make-hash`, `make-hasheqv`, or `make-hasheq`
 ```racket
@@ -1151,6 +1175,9 @@ hash-ref: no value found for key
 (hash 1 (srcloc "file.rkt" 1 0 1 8))
 ```
 
+#### Reference
+[Racket Guide](https://docs.racket-lang.org/guide/index.html)
+
 ### Library
 - Each Racket module typically resides in its own file
 ```racket
@@ -1181,15 +1208,25 @@ hash-ref: no value found for key
 
 - The relative reference `"cake.rkt"` in the import `(require "cake.rkt")` works if the `"cake.rkt"` and `"random-cake.rkt"` modules are in the same directory
 
+#### Reference
+[Racket Guide](https://docs.racket-lang.org/guide/index.html)
+
 ## Supported Paradigms
-1. Functional programming
-2. Procedural programming
-3. Modular programming
-4. Object-oriented programming
-5. Logic programming
-6. Reflective programming
-7. Meta programming
-8. Literate programming
+1. Functional programming: Functional programming is in many respects a simpler and more clean programming paradigm than the imperative one. The reason is that the paradigm originates from a purely mathematical discipline
+
+2. Procedural programming: Procedural programming is a programming paradigm built around the idea that programs are sequences of instructions to be executed
+
+3. Modular programming: A module interface expresses the elements that are provided and required by the module. The elements defined in the interface are detectable by other modules. The implementation contains the working code that corresponds to the elements declared in the interface
+
+4. Object-oriented programming: The object-oriented paradigm has gained great popularity in the recent decade. The primary and most direct reason is undoubtedly the strong support of encapsulation and the logical grouping of program aspects. These properties are very important when programs become larger and larger
+
+5. Logic programming: The logic paradigm is dramatically different from the other three main programming paradigms. The logic paradigm fits extremely well when applied in problem domains that deal with the extraction of knowledge from basic facts and relations. The logical paradigm seems less natural in the more general areas of computation
+
+6. Reflective programming: Reflective programming is a mechanism that lets a process introspective capabilities. The reflection APIs built into programming languages allow you to inspect code at runtime. You can use this ability to learn about the surrounding codebase and its contents
+
+7. Meta programming: Metaprogramming is a programming technique in which computer programs have the ability to treat other programs as their data. It means that a program can be designed to read, generate, analyze or transform other programs, and even modify itself while running
+
+8. Literate programming: Literate programming is a programming paradigm introduced by Donald Knuth in which a computer program is given an explanation of its logic in a natural language, such as English, interspersed with snippets of macros and traditional source code, from which compilable source code can be generated
 
 ### Reference
 
@@ -1221,6 +1258,9 @@ hash-ref: no value found for key
 - Lisp programs are lists of atoms
 - Where an atom is some indivisible unit of syntax, like a literal value or a variable name (“symbol”). A complex Lisp program is made up of many lists nested inside each other. Here’s a function definition, for example
 - A pattern-based macro replaces any code that matches a pattern to an expansion that uses parts of the original syntax that match parts of the pattern
+
+### Reference
+[Racket Guide](https://docs.racket-lang.org/guide/index.html)
 
 ## The advantage and disadvantage of Racket
 ### Racket embodied nine new ideas
