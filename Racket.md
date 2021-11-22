@@ -1,4 +1,4 @@
-# Racket
+# Racket <img src="https://zh.wikipedia.org/wiki/Racket#/media/File:Racket-logo.svg" width = "100" height = "100" alt="Racket" align=center /> 
 
 ## Introduction
 - Racket is
@@ -1201,13 +1201,29 @@ hash-ref: no value found for key
 
 ## Under the Hood
 
+### Compilation 
+- Lisp is a wide family of language and implementations
+- Dynamic in the context of Lisp means that the code has a certain flexibility at runtime. It can be changed or replaced for example. This is not the same as dynamically typed
+- Often Lisp implementations have a compiler available at runtime
+- When this compiler is incremental, it does not need whole programs, but can compile single Lisp forms. Then we say that the compiler supports incremental compilation
+- Note that most Lisp compilers are not `Just In Tim` compilers
+- Additionally most Lisp systems with both a compiler and an interpreter allow the execution of interpreted and compiled code to be freely mixed
+
+### Runtime lookup
+- This runtime lookup in combination with an incremental compiler allows us to generate Lisp code, compile it, load it into the current Lisp system and have it modify the Lisp program piece by piece
+- This is done by using an indirection
+
+### Reference
+
+[Under the Hood](https://stackoverflow.com/questions/12593768/how-is-lisp-dynamic-and-compiled/12595700#12595700)
+
 ### macros
 - Lisp programs are lists of atoms
 - Where an atom is some indivisible unit of syntax, like a literal value or a variable name (“symbol”). A complex Lisp program is made up of many lists nested inside each other. Here’s a function definition, for example
 - A pattern-based macro replaces any code that matches a pattern to an expansion that uses parts of the original syntax that match parts of the pattern
 
 ## The advantage and disadvantage of Racket
-- Racket embodied nine new ideas
+### Racket embodied nine new ideas
 1. Conditionals: A conditional is an if-then-else construct
 2. A function type: In Racket, functions are first class objects-- they're a data type just like integers, strings, etc, and have a literal representation, can be stored in variables, can be passed as arguments, and so on
 3. Recursion: Recursion existed as a mathematical concept before Lisp of course, but Racket was the first programming language to support it
@@ -1218,7 +1234,7 @@ hash-ref: no value found for key
 8. A notation for code using trees of symbols
 9. The whole language always available: There is no real distinction between read-time, compile-time, and runtime
 
-- The disadvantage of Racket
+### The disadvantage of Racket
 1. High difficulty: Racket's macros have repeatedly made me desperate, and it feels more difficult than C++ template metaprogramming
 2. Less use: A search will find that there are very few companies using Racket and very few job opportunities
 3. Many dialects: Racket has its own strengths and difficult choices
