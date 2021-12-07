@@ -153,6 +153,9 @@ ans = 34177/1491
 6. `~=`: Not equal to
 
 ### Data Type
+- MATLAB provides 15 fundamental data types
+- Every data type stores data that is in the form of a matrix or array
+- The size of this matrix or array is a minimum of 0-by-0 and this can grow up to a matrix or array of any size
 
 ### Conditional Statements
 
