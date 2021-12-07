@@ -449,13 +449,62 @@ end
 
 ## Data Structures and Libraries
 
-### Vectors
-
-### Matrix
-
-### Arrays
-
 ### Data Structer
+
+#### Vectors
+- A vector is a one-dimensional array of numbers
+- MATLAB allows creating two types of vectors
+1. Row vectors
+2. Column vectors
+
+##### Row Vectors
+- Row vectors are created by enclosing the set of elements in square brackets, using ***space*** or ***comma*** to delimit the elements
+```matlab
+r = [7 8 9 10 11]
+```
+
+##### Column Vectors
+- Column vectors are created by enclosing the set of elements in square brackets, using ***semicolon*** to delimit the elements
+```matlab
+c = [7;  8;  9;  10; 11]
+```
+
+##### Referencing the Elements of a Vector
+- You can reference one or more of the elements of a vector in several ways. The ith component of a vector v is referred as v(i)
+```matlab
+v = [ 1; 2; 3; 4; 5; 6];	% creating a column vector of 6 elements
+v(3)
+
+ans = 3
+```
+
+- When you reference a vector with a colon, such as v(:), all the components of the vector are listed
+```matlab
+v = [ 1; 2; 3; 4; 5; 6];	% creating a column vector of 6 elements
+v(:)
+
+ans =
+     1
+     2
+     3
+     4
+     5
+     6
+```
+
+- MATLAB allows you to select a range of elements from a vector
+```matlab
+rv = [1 2 3 4 5 6 7 8 9];
+sub_rv = rv(3:7)
+
+sub_rv =
+
+   3   4   5   6   7
+```
+
+#### Matrix
+
+#### Arrays
 
 ### Library
 
