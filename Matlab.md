@@ -503,8 +503,194 @@ sub_rv =
 ```
 
 #### Matrix
+- A matrix is a two-dimensional array of numbers
+- In MATLAB, you create a matrix by entering elements in each row as comma or space delimited numbers and using semicolons to mark the end of each row
+```matlab
+a = [ 1 2 3 4 5; 2 3 4 5 6; 3 4 5 6 7; 4 5 6 7 8]
+
+a =
+      1     2     3     4     5
+      2     3     4     5     6
+      3     4     5     6     7
+      4     5     6     7     8
+```
+
+##### Referencing the Elements
+- To reference an element in the m row and n column
+```matlab
+a = [ 1 2 3 4 5; 2 3 4 5 6; 3 4 5 6 7; 4 5 6 7 8];
+a(2,5)
+
+ans =  6
+```
+
+- To reference all the elements in the m column
+```matlab
+a = [ 1 2 3 4 5; 2 3 4 5 6; 3 4 5 6 7; 4 5 6 7 8];
+v = a(:,4)
+
+v =
+      4
+      5
+      6
+      7
+```
+
+- You can also select the elements in the mth through nth columns
+```matlab
+a = [ 1 2 3 4 5; 2 3 4 5 6; 3 4 5 6 7; 4 5 6 7 8];
+a(:, 2:3)
+
+ans =
+      2     3
+      3     4
+      4     5
+      5     6
+```
+
+##### Deleting a Row or a Column in a Matrix
+- You can delete an entire row or column of a matrix by assigning an empty set of square braces [] to that row or column
+```matlab
+a = [ 1 2 3 4 5; 2 3 4 5 6; 3 4 5 6 7; 4 5 6 7 8];
+a( 4 , : ) = []
+
+a =
+      1     2     3     4     5
+      2     3     4     5     6
+      3     4     5     6     7
+```
+
+```matlab
+a = [ 1 2 3 4 5; 2 3 4 5 6; 3 4 5 6 7; 4 5 6 7 8];
+a(: , 5)=[]
+
+a =
+      1     2     3     4
+      2     3     4     5
+      3     4     5     6
+      4     5     6     7
+```
 
 #### Arrays
+- All variables of all data types in MATLAB are multidimensional arrays
+- A vector is a one-dimensional array and a matrix is a two-dimensional array
+
+##### Special Arrays
+1. `zeros()`: The zeros() function creates an array of all zeros
+```matlab
+zeros(5)
+
+ans =
+      0     0     0     0     0
+      0     0     0     0     0
+      0     0     0     0     0
+      0     0     0     0     0
+      0     0     0     0     0
+```
+
+2. `ones()`: The ones() function creates an array of all ones
+```matlab
+ones(4,3)
+
+ans =
+      1     1     1
+      1     1     1
+      1     1     1
+      1     1     1
+```
+
+3. `eye()`: The eye() function creates an identity matrix
+```matlab
+eye(4)
+
+ans =
+      1     0     0     0
+      0     1     0     0
+      0     0     1     0
+      0     0     0     1
+```
+
+4. `rand()`: The rand() function creates an array of uniformly distributed random numbers on (0,1)
+```matlab
+rand(3, 5)
+
+ans =
+   0.8147    0.9134    0.2785    0.9649    0.9572
+   0.9058    0.6324    0.5469    0.1576    0.4854
+   0.1270    0.0975    0.9575    0.9706    0.8003
+```
+
+5. `magic()`:
+- A magic square is a square that produces the same sum, when its elements are added row-wise, column-wise or diagonally
+- The magic() function creates a magic square array
+- It takes a singular argument that gives the size of the square
+- The argument must be a scalar greater than or equal to 3
+```matlab
+magic(4)
+
+ans =
+   16     2     3    13
+   5    11    10     8
+   9     7     6    12
+   4    14    15     1
+```
+
+##### Cell Array
+- Cell arrays are arrays of indexed cells where each cell can store an array of a different dimensions and data types
+- The `cell` function is used for creating a cell array
+- The syntax for the cell function is
+```matlab
+C = cell(dim)
+C = cell(dim1,...,dimN)
+D = cell(obj)
+```
+
+- Here is an example:
+```matlab
+c = cell(2, 5);
+c = {'Red', 'Blue', 'Green', 'Yellow', 'White'; 1 2 3 4 5}
+
+c = 
+{
+   [1,1] = Red
+   [2,1] =  1
+   [1,2] = Blue
+   [2,2] =  2
+   [1,3] = Green
+   [2,3] =  3
+   [1,4] = Yellow
+   [2,4] =  4
+   [1,5] = White
+   [2,5] =  5
+}
+```
+
+###### Accessing Data in Cell Arrays
+- There are two ways to refer to the elements of a cell array
+1. Enclosing the indices in first bracket (), to refer to sets of cells
+```matlab
+c = {'Red', 'Blue', 'Green', 'Yellow', 'White'; 1 2 3 4 5};
+c(1:2,1:2)
+
+ans = 
+{
+   [1,1] = Red
+   [2,1] =  1
+   [1,2] = Blue
+   [2,2] =  2
+}
+```
+
+2. Enclosing the indices in braces {}, to refer to the data within individual cells
+```matlab
+c = {'Red', 'Blue', 'Green', 'Yellow', 'White'; 1 2 3 4 5};
+c{1, 2:4}
+
+ans = Blue
+ans = Green
+ans = Yellow
+```
+
 
 ### Library
 
