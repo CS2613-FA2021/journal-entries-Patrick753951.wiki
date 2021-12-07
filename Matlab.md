@@ -157,11 +157,303 @@ ans = 34177/1491
 - Every data type stores data that is in the form of a matrix or array
 - The size of this matrix or array is a minimum of 0-by-0 and this can grow up to a matrix or array of any size
 
+1. `int8`: 8-bit signed integer
+2. `uint8`: 8-bit unsigned integer
+3. `int16`: 16-bit signed integer
+4. `uint16`: 16-bit unsigned integer
+5. `int32`: 32-bit signed integer
+6. `uint32`: 32-bit unsigned integer
+7. `int64`: 64-bit signed integer
+8. `uint64`: 64-bit unsigned integer
+9. `single`: single precision numerical data
+10. `double`: double precision numerical data
+11. `logical`: logical values of 1 or 0, represent true and false respectively
+12. `char`: character data (strings are stored as vector of characters)
+13. `cell array`: array of indexed cells, each capable of storing an array of a different dimension and data type
+14. `structure`: C-like structures, each structure having named fields capable of storing an array of a different dimension and data type
+15. `function handle`: pointer to a function
+16. `user classes`: objects constructed from a user-defined class
+17. `java classes`: objects constructed from a Java class
+
 ### Conditional Statements
 
+#### If...end statement
+- The syntax of the if statement
+```matlab
+if <expression>
+% statement(s) will execute if the boolean expression is true 
+<statements>
+end
+```
+- If the calculation result of the expression is "true", then in the code block, the if statement will be executed
+- If the calculation result of the expression is "false", then the statement after the end of the first set of code will be executed
+
+```matlab
+a = 10;
+% check the condition using if statement 
+   if a < 20 
+   % if condition is true then print the following 
+       fprintf('a is less than 20' );
+   end
+fprintf('value of a is : %d
+', a);
+
+a is less than 20
+value of a is : 10
+```
+
+#### if...else...end statement
+- The syntax of the if...else...end statement
+```matlab
+if <expression>
+% statement(s) will execute if the boolean expression is true 
+<statement(s)>
+else
+<statement(s)>
+% statement(s) will execute if the boolean expression is false 
+end
+```
+
+- If the value of the Boolean expression is "true", then the code block of if will be executed
+- If the value of the Boolean expression is "false", the code block of else will be executed
+```matlab
+a = 100;
+% check the boolean condition 
+   if a <20 
+        % if condition is true then print the following 
+       fprintf('a is less than 20');
+   else
+       % if condition is false then print the following 
+       fprintf('a is not less than 20');
+   end
+   fprintf('value of a is: %d', a);
+
+a is not less than 20
+value of a is: 100
+```
+
+#### if...elseif...elseif...else...end statement
+- The syntax for if...elseif...elseif...else...end statement
+```matlab
+if <expression 1>
+% Executes when the expression 1 is true 
+<statement(s)>
+elseif <expression 2>
+% Executes when the boolean expression 2 is true
+<statement(s)>
+Elseif <expression 3>
+% Executes when the boolean expression 3 is true 
+<statement(s)>
+else 
+% executes when the none of the above condition is true 
+<statement(s)>
+end
+```
+
+- ***Important Notes***
+1. An if can have zero or more else, but it must follow the elseif (that is, there will be an else only if the elseif exists)
+2. An if can have zero or more elseifs, and else must appear
+3. Once the elseif matches successfully, the remaining elseif will not be tested
+
+```matlab
+a = 100; 
+%check the boolean condition 
+   if a == 10 
+         % if condition is true then print the following 
+       fprintf('Value of a is 10'); 
+    elseif( a == 20) 
+       % if else if condition is true 
+       fprintf( 'Value of a is 20'); 
+    elseif a == 30 
+        % if else if condition is true   
+       fprintf('Value of a is 30' ); 
+   else 
+        % if none of the conditions is true ' 
+       fprintf('None of the values ​​are matching'); 
+   fprintf('Exact value of a is: %d', a ); 
+   end
+```
+
+#### switch statement
+- The switch block in MATLAB conditionally executes a set of statements. These statements are executed from several options, each of which covers a case statement
+- ***Important Notes***
+1. Calculation switch_expression is a scalar or string
+2. Calculation case_expression is a string or cell array of scalar, scalar or string
+
+- The cases where case is true are as follows
+1. For numbers, eq(case_expression,switch_expression)
+2. For strings, strcmp(case_expression,switch_expression)
+3. For objects, the eq function is supported, eq(case_expression,switch_expression)
+4. For the cell array case_expression, at least one of the elements that match the switch_expression in the cell array, such as numbers, strings, and objects as defined above
+
+- The syntax for switch statement
+```matlab
+switch <switch_expression> 
+   case <case_expression> 
+     <statements> 
+   case <case_expression> 
+     <statements> 
+     ... 
+     ... 
+   otherwise 
+       <statements> 
+end
+```
+
+- Here is an example:
+```matlab
+grade ='B'; 
+   switch(grade) 
+   case'A' 
+      fprintf('Excellent! 
+'); 
+   case'B' 
+       fprintf('Well done 
+' ); 
+   case'C' 
+      fprintf('Well done 
+'); 
+   case'D' 
+      fprintf('You passed 
+'); 
+   
+   case'F' 
+     fprintf('Better try again 
+' ); 
+     
+   otherwise 
+     fprintf('Invalid grade 
+'); 
+   end
+```
+
+#### while loop
+- MATLAB's while loop will repeatedly execute the expression between the while and end statements, as long as the expression is true
+- The syntax for while loop
+```matlab
+while <expression>
+   <statements>
+end
+```
+
+- Here is an example:
+```matlab
+a = 10;
+% while loop execution 
+while( a <20)
+  fprintf('value of a: %d\n', a);
+  a = a + 1;
+end
+```
+
+#### For loop
+- The for loop in MATLAB is a repetitive control structure, which can effectively write a loop, but the number of executions is specific
+- The syntax for for loop
+```matlab
+for index = values
+  <program statements>
+          ...
+end
+```
+
+- The value of the for loop has one of the following three forms
+1. `initval:endval`: Increase the index variable by 1 from the initial to the final value, and repeat the program statement until the index value is greater than the final value
+2. `initval:step:endval`: The index is incremented by the value step in each iteration, or decremented when the step is negative
+3. `valArray`: Create a column vector index in the subsequent columns of each iteration of the valArrayon array
+
+- Here is an example:
+```matlab
+for a = 10:20 
+  fprintf('value of a: %d 
+', a); 
+end
+```
+
+#### break statement
+- The break statement in MATLAB is used to terminate the execution of a for or while loop
+```matlab
+a = 10; 
+% while loop execution 
+ while (a <20) 
+      fprintf('value of a: %d 
+', a); 
+      a = a+1; 
+      if( a> 15) 
+         % terminate the loop using break statement 
+          break; 
+      end 
+  end
+```
+
+#### continue statement
+- The continue statement in MATLAB controls to skip certain statements in the loop body
+```matlab
+a = 10;
+%while loop execution 
+while a <20
+  if a == 15
+      % skip the iteration 
+      a = a + 1;
+      continue;
+  end
+  fprintf('value of a: %d
+', a);
+  a = a + 1;     
+end
+```
+
 ### Functions
+- A function is a group of statements that together perform a task
+- In MATLAB, functions are defined in separate files
+- The first line of a function starts with the keyword function, it gives the name of the function and order of arguments
+```matlab
+function max = mymax(n1, n2, n3, n4, n5)
+
+%This function calculates the maximum of the
+% five numbers given as input
+max =  n1;
+if(n2 > max)
+   max = n2;
+end
+if(n3 > max)
+   max = n3;
+end
+if(n4 > max)
+   max = n4;
+end
+if(n5 > max)
+   max = n5;
+end
+```
+
+#### Anonymous Functions
+- It consists of a single MATLAB expression and any number of input and output arguments
+- You can define an anonymous function right at the MATLAB command line or within a function or script
+```matlab
+power = @(x, n) x.^n;
+result1 = power(7, 3)
+result2 = power(49, 0.5)
+result3 = power(10, -10)
+result4 = power (4.5, 1.5)
+```
+
+#### Global Variables
+- Global variables can be shared by more than one function
+- If you want to access that variable from the base workspace, then declare the variable at the command line
+```matlab
+function avg = average(nums)
+global TOTAL
+avg = sum(nums)/TOTAL;
+end
+```
 
 ## Data Structures and Libraries
+
+### Vectors
+
+### Matrix
+
+### Arrays
 
 ### Data Structer
 
