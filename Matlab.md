@@ -1,4 +1,4 @@
-# Matlab
+# Matlab <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" width = "100" height = "100" alt="Matlab" align=center /> 
 - MATLAB is a fourth-generation high-level programming language and interactive environment for numerical computation, visualization and programming
 - Uses of MATLAB
 1. Signal Processing and Communications
@@ -129,6 +129,11 @@ format rat
 ans = 34177/1491 
 ```
 
+#### Reference
+[TutorialsPoint](https://www.tutorialspoint.com/matlab/matlab_overview.htm)
+
+[MathWorks](https://www.mathworks.com/help/matlab/index.html)
+
 ### Operators
 #### Arithmetic Operators 
 1. `+`: Addition or unary plus. A+B adds the values stored in variables A and B
@@ -151,6 +156,11 @@ ans = 34177/1491
 4. `>=`: Greater than or equal to
 5. `==`: Equal to
 6. `~=`: Not equal to
+
+#### Reference
+[TutorialsPoint](https://www.tutorialspoint.com/matlab/matlab_overview.htm)
+
+[MathWorks](https://www.mathworks.com/help/matlab/index.html)
 
 ### Data Type
 - MATLAB provides 15 fundamental data types
@@ -175,9 +185,17 @@ ans = 34177/1491
 16. `user classes`: objects constructed from a user-defined class
 17. `java classes`: objects constructed from a Java class
 
+#### Reference
+[TutorialsPoint](https://www.tutorialspoint.com/matlab/matlab_overview.htm)
+
+[MathWorks](https://www.mathworks.com/help/matlab/index.html)
+
 ### Conditional Statements
 
 #### If...end statement
+
+<img src="https://static.javatpoint.com/tutorial/matlab/images/matlab-if-else-end-statement.png" width = "500" height = "500" alt="Matlab" align=center />
+
 - The syntax of the if statement
 ```matlab
 if <expression>
@@ -233,6 +251,9 @@ value of a is: 100
 ```
 
 #### if...elseif...elseif...else...end statement
+
+<img src="https://i1.wp.com/www.electroniclinic.com/wp-content/uploads/2021/05/else-if-flow-chart.jpg?ssl=1" width = "800" height = "500" alt="Matlab" align=center />
+
 - The syntax for if...elseif...elseif...else...end statement
 ```matlab
 if <expression 1>
@@ -275,6 +296,9 @@ a = 100;
 ```
 
 #### switch statement
+
+<img src="https://electricalworkbook.com/wp-content/uploads/2018/08/switch1.png" width = "300" height = "500" alt="Matlab" align=center />
+
 - The switch block in MATLAB conditionally executes a set of statements. These statements are executed from several options, each of which covers a case statement
 - ***Important Notes***
 1. Calculation switch_expression is a scalar or string
@@ -402,6 +426,11 @@ while a <20
 end
 ```
 
+#### Reference
+[TutorialsPoint](https://www.tutorialspoint.com/matlab/matlab_overview.htm)
+
+[MathWorks](https://www.mathworks.com/help/matlab/index.html)
+
 ### Functions
 - A function is a group of statements that together perform a task
 - In MATLAB, functions are defined in separate files
@@ -446,6 +475,11 @@ global TOTAL
 avg = sum(nums)/TOTAL;
 end
 ```
+
+#### Reference
+[TutorialsPoint](https://www.tutorialspoint.com/matlab/matlab_overview.htm)
+
+[MathWorks](https://www.mathworks.com/help/matlab/index.html)
 
 ## Data Structures and Libraries
 
@@ -501,6 +535,11 @@ sub_rv =
 
    3   4   5   6   7
 ```
+
+##### Reference
+[TutorialsPoint](https://www.tutorialspoint.com/matlab/matlab_overview.htm)
+
+[MathWorks](https://www.mathworks.com/help/matlab/index.html)
 
 #### Matrix
 - A matrix is a two-dimensional array of numbers
@@ -570,6 +609,11 @@ a =
       3     4     5     6
       4     5     6     7
 ```
+
+##### Reference
+[TutorialsPoint](https://www.tutorialspoint.com/matlab/matlab_overview.htm)
+
+[MathWorks](https://www.mathworks.com/help/matlab/index.html)
 
 #### Arrays
 - All variables of all data types in MATLAB are multidimensional arrays
@@ -691,9 +735,71 @@ ans = Green
 ans = Yellow
 ```
 
+##### Reference
+[TutorialsPoint](https://www.tutorialspoint.com/matlab/matlab_overview.htm)
 
-### Library
+[MathWorks](https://www.mathworks.com/help/matlab/index.html)
 
 ## Supported Paradigms
+
+### Object-Oriented Programming
+- Object-oriented programming is a design approach that enables you to programmatically define structures called objects that combine data (properties) together with functions that operate on that data (methods)
+
+### Functional Programming
+- functional programming is a programming paradigm where programs are constructed by applying and composing functions
+- It is a declarative programming paradigm in which function definitions are trees of expressions that map values to other values, rather than a sequence of imperative statements which update the running state of the program
+
+### Imperative programming
+- Imperative programming (from Latin imperare = command) is the oldest programming paradigm. A program based on this paradigm is made up of a clearly-defined sequence of instructions to a computer
+
+### Procedural Programming
+- Procedural programming is a programming paradigm built around the idea that programs are sequences of instructions to be executed
+- They focus heavily on splitting up programs into named sets of instructions called procedures, analogous to functions
+
+### Interpreted Programming
+- Interpreters run through a program line by line and execute each command
+- Here, if the author decides he wants to use a different kind of olive oil, he could scratch the old one out and add the new one
+
+### Reference
+[Object-oriented](https://www.sas.upenn.edu/~jesusfv/Lecture_HPC_7_Programming_Paradigms.pdf)
+
+[Functional](https://www.sas.upenn.edu/~jesusfv/Lecture_HPC_7_Programming_Paradigms.pdf)
+
+[Imperative programming](https://www.ionos.ca/digitalguide/websites/web-development/imperative-programming/)
+
+[Procedural Programming](https://deepsource.io/glossary/procedural-programming/)
+
+[Interpreted Programming](https://www.freecodecamp.org/news/compiled-versus-interpreted-languages/)
  
 ## Under the Hood
+- Matlab stores all matrices as long vectors
+- When you ask for specific entries, it converts the (row,column) notation to a vector index and grabs that
+- That's why it's so easy to change the dimensions of vectors, as we'll see below
+- It's also the reason that we can extract values from a matrix two ways: using subscripts (row,column) and linear indices
+```matlab
+A(1), A(2), A(3), A(4)
+
+ans =
+
+     1
+
+ans =
+
+     2
+
+ans =
+
+     5
+
+ans =
+
+    18
+```
+
+- Matlab stores entries in what's called "column major" order
+- That is, when numbering indices, it goes down the first column, then the second column, then the third, etc., continuing to count
+- This is why we need to know the size of a matrix before we can convert subscripts to indices
+- What's important about all of this is that we can treat any matrix in Matlab as a vector (one index) or an array (multiple indices), depending on which is more convenient
+
+### Reference
+[Under the hood](https://people.duke.edu/~jmp33/matlab/basic_syntax.html#24)
